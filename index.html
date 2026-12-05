@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>บัญชีขายขี้ยาง (เว็บ 2)</title>
+<title>บัญชีขายขี้ยาง (Firebase)</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;background:#f0f4f1;font-size:16px}
@@ -123,7 +123,7 @@ th{background:#e8f5e9;text-align:center}
 </div>
 
 <div id="loginBox" class="login-box">
-  <h2>🔒 บัญชีขายขี้ยาง (เว็บ 2)</h2>
+  <h2>🔒 บัญชีขายขี้ยาง (Firebase)</h2>
   <p style="color:#555;font-size:15px">กรอกรหัส PIN เพื่อเข้าใช้งาน</p>
   <input type="password" id="pinInp" class="pin-inp" inputmode="numeric" maxlength="12" placeholder="••••">
   <button class="bg" style="font-size:18px;padding:12px" onclick="doLogin()">เข้าสู่ระบบ</button>
@@ -218,13 +218,13 @@ th{background:#e8f5e9;text-align:center}
       <h2 style="color:#263238;margin-bottom:8px">🛡️ ระบบผู้ดูแล (Admin)</h2>
 
       <div class="admin-sec">
-        <h3>1. รหัสเชื่อมต่อคลาวด์ (GitHub Token)</h3>
-        <input type="password" id="ghTokInp" class="yel" placeholder="วางรหัส ghp_... หรือ github_pat_...">
+        <h3>1. เชื่อมต่อ Firebase Realtime Database</h3>
+        <input type="text" id="fbUrlInp" class="yel" placeholder="วางลิงก์ https://...firebasedatabase.app">
         <div class="g2">
-          <button class="bg" onclick="saveGhToken()">บันทึกรหัสเชื่อมต่อ</button>
-          <button class="br" onclick="clearGhToken()">ลบรหัสออกจากเครื่อง</button>
+          <button class="bg" onclick="saveFbUrl()">บันทึกลิงก์เชื่อมต่อ</button>
+          <button class="br" onclick="clearFbUrl()">ลบลิงก์ออกจากเครื่อง</button>
         </div>
-        <div style="font-size:12px;color:#546e7a;margin-top:6px">* ใช้สำหรับการซิงค์ข้อมูลอัตโนมัติขึ้น GitHub</div>
+        <div style="font-size:12px;color:#546e7a;margin-top:6px">* ใช้สำหรับซิงค์ข้อมูลแบบเรียลไทม์ข้ามทุกเครื่อง</div>
       </div>
 
       <div class="admin-sec">
@@ -245,8 +245,8 @@ th{background:#e8f5e9;text-align:center}
     </div>
 
     <div style="margin-top:14px;padding-top:10px;border-top:2px solid #eee">
-      <button class="bb" onclick="pullCloud(true)">ดึงข้อมูลล่าสุดจาก GitHub</button>
-      <button class="bo" onclick="pushCloud(true)">ส่งข้อมูลขึ้น GitHub ทันที</button>
+      <button class="bb" onclick="pullCloud(true)">ดึงข้อมูลล่าสุดจาก Firebase</button>
+      <button class="bo" onclick="pushCloud(true)">ส่งข้อมูลขึ้น Firebase ทันที</button>
     </div>
   </div>
 
@@ -278,11 +278,6 @@ th{background:#e8f5e9;text-align:center}
   </div>
 </div>
 <script>
-const GH_USER='2298916640';
-const GH_REPO='1234';
-const GH_PATH='rubberData2.json';
-const GH_API='https://github.com;
-
 const DEF_USER_PIN='1234';
 const DEF_ADMIN_PIN='9999';
 
@@ -296,12 +291,13 @@ function closeIosAlert(){
 }
 window.alert=showAlert;
 
-function getGhToken(){return localStorage.getItem('rb2_gh_token')||''}
-function ghHeaders(){
-  const h={'Accept':'application/vnd.github+json','Content-Type':'application/json'};
-  const tk=getGhToken();
-  if(tk)h['Authorization']='Bearer '+tk;
-  return h;
+function getFbUrl(){
+  let u=(localStorage.getItem('rbf_fb_url')||'').trim();
+  if(!u)return'';
+  u=u.replace(/\/+$/,'');
+  if(u.endsWith('/rubberData.json'))return u;
+  if(u.endsWith('.json'))return u;
+  return u+'/rubberData.json';
 }
 
 const DEFAULT_PLOTS=[
@@ -316,10 +312,10 @@ let app={
   logs:[]
 };
 let curPlotId='p_default';
-let fileSha='';
 let editId=null;
 let printRecId=null;
 let userRole='';
+let fbStream=null;
 
 function normalizeApp(d){
   if(!d||typeof d!=='object')return;
@@ -334,34 +330,26 @@ function normalizeApp(d){
   if(Array.isArray(d.recs)){
     const defId=app.plots[0].id;
     app.recs=d.recs.map(r=>({...r,plotId:r.plotId||defId}));
+  }else if(d.recs===null){
+    app.recs=[];
   }
   if(Array.isArray(d.logs))app.logs=d.logs;
-  const savedPlot=localStorage.getItem('rb2_curPlot');
+  else if(d.logs===null)app.logs=[];
+  const savedPlot=localStorage.getItem('rbf_curPlot');
   if(savedPlot&&app.plots.some(p=>p.id===savedPlot))curPlotId=savedPlot;
   else curPlotId=app.plots[0].id;
 }
 
 function loadLocal(){
-  const raw=localStorage.getItem('rb2_appData');
+  const raw=localStorage.getItem('rbf_appData');
   if(raw){
     try{normalizeApp(JSON.parse(raw));}catch(e){}
-  }else{
-    const r=localStorage.getItem('rb2_recs');
-    const p=localStorage.getItem('rb2_presets');
-    if(r||p){
-      normalizeApp({
-        recs:r?JSON.parse(r):[],
-        presets:p?JSON.parse(p):DEFAULT_PLOTS[0].presets
-      });
-    }
   }
-  fileSha=localStorage.getItem('rb2_sha')||'';
 }
 
 function saveLocal(){
-  localStorage.setItem('rb2_appData',JSON.stringify(app));
-  localStorage.setItem('rb2_curPlot',curPlotId);
-  if(fileSha)localStorage.setItem('rb2_sha',fileSha);
+  localStorage.setItem('rbf_appData',JSON.stringify(app));
+  localStorage.setItem('rbf_curPlot',curPlotId);
 }
 
 function addLog(action,detail){
@@ -370,19 +358,6 @@ function addLog(action,detail){
   const roleTxt=userRole==='admin'?'[ผู้ดูแล]':'[ผู้ใช้]';
   app.logs.unshift({ts,role:roleTxt,action,detail:detail||''});
   if(app.logs.length>150)app.logs.length=150;
-}
-
-function b64Encode(str){
-  const bytes=new TextEncoder().encode(str);
-  let bin='';
-  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-function b64Decode(b64){
-  const bin=atob(b64.replace(/\s/g,''));
-  const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
 }
 
 function setStatus(txt,bg,col){
@@ -418,7 +393,7 @@ function changePlot(){
     return;
   }
   curPlotId=document.getElementById('plotSel').value;
-  localStorage.setItem('rb2_curPlot',curPlotId);
+  localStorage.setItem('rbf_curPlot',curPlotId);
   cancelEdit();
   renderHist();
   renderSum();
@@ -475,18 +450,20 @@ async function doLogin(){
     else if(inp===app.userPin)userRole='user';
     else{alert('รหัส PIN ไม่ถูกต้อง!');document.getElementById('pinInp').value='';return;}
   }
-  sessionStorage.setItem('rb2_auth',userRole);
+  sessionStorage.setItem('rbf_auth',userRole);
   document.getElementById('pinInp').value='';
   addLog('เข้าสู่ระบบ');
   saveLocal();
   showApp();
   pullCloud(false);
+  startRealtime();
 }
 
 function doLogout(){
+  if(fbStream){fbStream.close();fbStream=null;}
   addLog('ออกจากระบบ (ล็อกหน้าจอ)');
   saveLocal();
-  sessionStorage.removeItem('rb2_auth');
+  sessionStorage.removeItem('rbf_auth');
   userRole='';
   document.getElementById('appMain').classList.add('hide');
   document.getElementById('loginBox').classList.remove('hide');
@@ -496,7 +473,7 @@ function applyRoleUI(){
   document.getElementById('adminPanel').classList.toggle('hide',!isAdm);
   document.getElementById('btnChgAdm').classList.toggle('hide',!isAdm);
   if(isAdm){
-    document.getElementById('ghTokInp').value=getGhToken();
+    document.getElementById('fbUrlInp').value=localStorage.getItem('rbf_fb_url')||'';
     renderLogs();
   }
 }
@@ -534,27 +511,29 @@ function changePin(target){
   pushCloud(false);
 }
 
-function saveGhToken(){
+function saveFbUrl(){
   if(userRole!=='admin')return;
-  const v=document.getElementById('ghTokInp').value.trim();
-  if(!v){alert('กรุณาวางรหัส GitHub Token ก่อนบันทึก');return;}
-  localStorage.setItem('rb2_gh_token',v);
-  addLog('ตั้งค่ารหัสเชื่อมต่อคลาวด์','บันทึก GitHub Token');
+  const v=document.getElementById('fbUrlInp').value.trim();
+  if(!v||!v.startsWith('https://')){alert('กรุณาวางลิงก์ Firebase ที่ขึ้นต้นด้วย https://');return;}
+  localStorage.setItem('rbf_fb_url',v);
+  addLog('ตั้งค่าเชื่อมต่อ Firebase','บันทึกลิงก์ฐานข้อมูล');
   saveLocal();
   renderLogs();
-  alert('บันทึกรหัสเชื่อมต่อคลาวด์เรียบร้อยแล้ว!');
+  alert('บันทึกลิงก์เชื่อมต่อ Firebase เรียบร้อยแล้ว!');
   pullCloud(true);
+  startRealtime();
 }
 
-function clearGhToken(){
+function clearFbUrl(){
   if(userRole!=='admin')return;
-  if(!confirm('ยืนยันลบรหัสเชื่อมต่อคลาวด์ออกจากเครื่องนี้?'))return;
-  localStorage.removeItem('rb2_gh_token');
-  document.getElementById('ghTokInp').value='';
-  addLog('ลบรหัสเชื่อมต่อคลาวด์');
+  if(!confirm('ยืนยันลบลิงก์เชื่อมต่อ Firebase ออกจากเครื่องนี้?'))return;
+  if(fbStream){fbStream.close();fbStream=null;}
+  localStorage.removeItem('rbf_fb_url');
+  document.getElementById('fbUrlInp').value='';
+  addLog('ลบลิงก์เชื่อมต่อ Firebase');
   saveLocal();
   renderLogs();
-  setStatus('ยังไม่ตั้งค่ารหัสคลาวด์','#fff3e0','#e65100');
+  setStatus('ยังไม่ตั้งค่า Firebase','#fff3e0','#e65100');
 }
 
 function renderLogs(){
@@ -587,7 +566,7 @@ function exportData(){
   const a=document.createElement('a');
   const d=new Date().toISOString().slice(0,10);
   a.href=URL.createObjectURL(blob);
-  a.download=`rubber2_backup_${d}.json`;
+  a.download=`rubber_firebase_backup_${d}.json`;
   a.click();
   addLog('สำรองข้อมูล (Export)');
   saveLocal();
@@ -624,37 +603,64 @@ function importData(inp){
   };
   r.readAsText(f);
 }
+function applyRemoteData(parsed){
+  if(!parsed||typeof parsed!=='object')return;
+  normalizeApp(parsed);
+  saveLocal();
+  renderPlotSelector();
+  if(!editId&&!document.getElementById('pr').value)resetForm();
+  renderHist();
+  renderSum();
+  renderPresets();
+  if(userRole==='admin')renderLogs();
+}
+
+function startRealtime(){
+  if(fbStream){fbStream.close();fbStream=null;}
+  const url=getFbUrl();
+  if(!url||typeof EventSource==='undefined')return;
+  try{
+    fbStream=new EventSource(url);
+    const onMsg=function(e){
+      try{
+        const msg=JSON.parse(e.data);
+        if(msg&&msg.path==='/'&&msg.data){
+          applyRemoteData(msg.data);
+          const t=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+          setStatus('เรียลไทม์ '+t+' น.','#e8f5e9','#1b5e20');
+        }else if(msg&&msg.path&&msg.path!=='/'){
+          pullCloud(false);
+        }
+      }catch(err){}
+    };
+    fbStream.addEventListener('put',onMsg);
+    fbStream.addEventListener('patch',onMsg);
+  }catch(e){}
+}
+
 async function pullCloud(manual){
-  if(!getGhToken()){
-    setStatus('ยังไม่ตั้งค่ารหัสคลาวด์ (ออฟไลน์)','#fff3e0','#e65100');
-    if(manual)alert('กรุณาให้ผู้ดูแลระบบ (Admin) ใส่รหัส GitHub Token ในหน้า 4 ก่อนครับ');
+  const url=getFbUrl();
+  if(!url){
+    setStatus('ยังไม่ตั้งค่า Firebase (ออฟไลน์)','#fff3e0','#e65100');
+    if(manual)alert('กรุณาให้ผู้ดูแลระบบ (Admin) ใส่ลิงก์ Firebase ในหน้า 4 ก่อนครับ');
     return;
   }
   setStatus('กำลังดึงข้อมูลล่าสุด...','#fff8e1','#e65100');
   try{
-    const res=await fetch(GH_API+'?t='+Date.now(),{headers:ghHeaders(),cache:'no-store'});
-    if(res.status===404){
-      setStatus('พร้อมซิงค์ (ยังไม่มีไฟล์บนคลาวด์)','#e3f2fd','#0d47a1');
-      if(manual)alert('ยังไม่มีไฟล์ข้อมูลบน GitHub ระบบจะสร้างให้อัตโนมัติเมื่อกดส่งข้อมูล');
-      return;
-    }
+    const res=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
     if(res.status===401||res.status===403){
-      setStatus('รหัสคลาวด์ไม่ถูกต้อง/หมดอายุ','#ffebee','#c62828');
-      if(manual)alert('รหัส GitHub Token ไม่ถูกต้องหรือไม่มีสิทธิ์เข้าถึง');
+      setStatus('Firebase ปฏิเสธการเข้าถึง (Rules)','#ffebee','#c62828');
+      if(manual)alert('ไม่สามารถเข้าถึงได้ กรุณาตรวจสอบ Rules ใน Firebase Realtime Database');
       return;
     }
     if(!res.ok)throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    fileSha=data.sha;
-    const parsed=JSON.parse(b64Decode(data.content));
-    normalizeApp(parsed);
-    saveLocal();
-    renderPlotSelector();
-    if(!editId)resetForm();
-    renderHist();
-    renderSum();
-    renderPresets();
-    if(userRole==='admin')renderLogs();
+    const parsed=await res.json();
+    if(parsed===null){
+      setStatus('พร้อมซิงค์ (ยังไม่มีข้อมูลบนคลาวด์)','#e3f2fd','#0d47a1');
+      if(manual)alert('ยังไม่มีข้อมูลบน Firebase ระบบจะสร้างให้อัตโนมัติเมื่อกดส่งข้อมูล');
+      return;
+    }
+    applyRemoteData(parsed);
     const t=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
     setStatus('ซิงค์ล่าสุด '+t+' น.','#e8f5e9','#1b5e20');
     if(manual)alert('ดึงข้อมูลล่าสุดสำเร็จ!');
@@ -665,38 +671,24 @@ async function pullCloud(manual){
 }
 
 async function pushCloud(manual){
-  if(!getGhToken()){
-    setStatus('บันทึกในเครื่องแล้ว (ยังไม่ตั้งค่ารหัสคลาวด์)','#fff3e0','#e65100');
-    if(manual)alert('กรุณาให้ผู้ดูแลระบบ (Admin) ใส่รหัส GitHub Token ในหน้า 4 ก่อนครับ');
+  const url=getFbUrl();
+  if(!url){
+    setStatus('บันทึกในเครื่องแล้ว (ยังไม่ตั้งค่า Firebase)','#fff3e0','#e65100');
+    if(manual)alert('กรุณาให้ผู้ดูแลระบบ (Admin) ใส่ลิงก์ Firebase ในหน้า 4 ก่อนครับ');
     return;
   }
-  setStatus('กำลังบันทึกขึ้นคลาวด์...','#fff8e1','#e65100');
+  setStatus('กำลังบันทึกขึ้น Firebase...','#fff8e1','#e65100');
   try{
-    if(!fileSha){
-      const chk=await fetch(GH_API+'?t='+Date.now(),{headers:ghHeaders(),cache:'no-store'});
-      if(chk.ok){const d=await chk.json();fileSha=d.sha;}
-    }
-    const body={
-      message:'update rubberData2 '+new Date().toISOString(),
-      content:b64Encode(JSON.stringify(app))
-    };
-    if(fileSha)body.sha=fileSha;
-    let res=await fetch(GH_API,{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});
-    if(res.status===409){
-      const chk=await fetch(GH_API+'?t='+Date.now(),{headers:ghHeaders(),cache:'no-store'});
-      if(chk.ok){
-        const d=await chk.json();
-        body.sha=d.sha;
-        res=await fetch(GH_API,{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});
-      }
-    }
+    const res=await fetch(url,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(app)
+    });
     if(!res.ok)throw new Error('HTTP '+res.status);
-    const out=await res.json();
-    fileSha=out.content.sha;
     saveLocal();
     const t=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
     setStatus('บันทึกคลาวด์แล้ว '+t+' น.','#e8f5e9','#1b5e20');
-    if(manual)alert('ส่งข้อมูลขึ้น GitHub สำเร็จ!');
+    if(manual)alert('ส่งข้อมูลขึ้น Firebase สำเร็จ!');
   }catch(e){
     setStatus('บันทึกในเครื่องแล้ว (คลาวด์ขัดข้อง)','#ffebee','#c62828');
     if(manual)alert('ส่งข้อมูลไม่สำเร็จ: '+e.message);
@@ -1110,11 +1102,12 @@ function goPrintPreview(){
 }
 
 loadLocal();
-const authRole=sessionStorage.getItem('rb2_auth');
+const authRole=sessionStorage.getItem('rbf_auth');
 if(authRole==='admin'||authRole==='user'){
   userRole=authRole;
   showApp();
   pullCloud(false);
+  startRealtime();
 }
 </script>
 </body>
