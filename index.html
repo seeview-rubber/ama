@@ -920,8 +920,7 @@ async function syncCloud(push){
       let res=await fetch(FB_URL,{
         method:'PUT',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({appVer:pendingVer||APP_VER,appTheme:APP_THEME,
-,appHash:APP_HASH,adminHash:ADMIN_HASH,actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:curP.W,H:curP.H})
+        body:JSON.stringify({appVer:pendingVer||APP_VER,appTheme:APP_THEME,appHash:APP_HASH,adminHash:ADMIN_HASH,actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:curP.W,H:curP.H})
       });
       if(!res.ok)throw 0;
       lastSaveTime=Date.now();ls.removeItem('rb2Dirty');ls.removeItem('rb2ClearLogs');
