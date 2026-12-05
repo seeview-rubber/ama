@@ -118,6 +118,28 @@ th{background:#e8f5e9;text-align:center}
 
   .slip-card{width:100%;height:100%}
 }
+/* ธีมสีน้ำเงินคราม */
+body.th-blue{background:#eef3f8}
+body.th-blue h2,body.th-blue .big,body.th-blue .plot-bar span,body.th-blue .plot-bar select{color:#0d47a1}
+body.th-blue .bm{color:#0d47a1;border-color:#0d47a1}
+body.th-blue .bm.act{background:#0d47a1;color:#fff}
+body.th-blue .bg{background:#1565c0}
+body.th-blue .bb{background:#0277bd}
+body.th-blue .plot-bar{background:#e3f2fd;border-color:#1565c0}
+body.th-blue .plot-bar select{border-color:#1565c0}
+body.th-blue th{background:#e3f2fd}
+
+/* ธีมสีส้มอำพัน */
+body.th-amber{background:#f7f3ee}
+body.th-amber h2,body.th-amber .big,body.th-amber .plot-bar span,body.th-amber .plot-bar select{color:#bf360c}
+body.th-amber .bm{color:#bf360c;border-color:#bf360c}
+body.th-amber .bm.act{background:#bf360c;color:#fff}
+body.th-amber .bg{background:#d84315}
+body.th-amber .bb{background:#ef6c00}
+body.th-amber .plot-bar{background:#fbe9e7;border-color:#d84315}
+body.th-amber .plot-bar select{border-color:#d84315}
+body.th-amber th{background:#fbe9e7}
+
 </style>
 </head>
 <body>
@@ -206,6 +228,15 @@ th{background:#e8f5e9;text-align:center}
 <button type="button" class="bk" style="font-size:13px" onclick="clearActLogs()">🗑️ ล้างประวัติการแก้ไข</button>
 </div>
 <div class="admin-sec">
+<div class="admin-sec">
+<h3>🎨 ธีมสีหน้าเว็บ (ซิงค์ทุกเครื่อง)</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+<button type="button" style="background:#2e7d32;margin:0;padding:8px 4px;font-size:13px" onclick="setAppTheme('green')">🌿 เขียวเดิม</button>
+<button type="button" style="background:#0d47a1;margin:0;padding:8px 4px;font-size:13px" onclick="setAppTheme('blue')">🌊 น้ำเงิน</button>
+<button type="button" style="background:#bf360c;margin:0;padding:8px 4px;font-size:13px" onclick="setAppTheme('amber')">🌅 ส้มอำพัน</button>
+</div>
+</div>
+
 <h3>🚀 อัปเดตทุกเครื่อง</h3>
 <button type="button" class="bo" style="font-size:14px;margin-top:0" onclick="forceUpdateAll()">📢 บังคับรีเฟรชทุกเครื่อง</button>
 <div style="font-size:12px;color:#546e7a;margin-top:6px">* กดหลังอัปไฟล์ขึ้นโฮสต์แล้ว</div>
@@ -330,6 +361,22 @@ const DEF_APP_HASH="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c8
 const DEF_ADM_HASH="9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0";
 
 let APP_VER=ls.getItem('rb2AppVer')||'v1';
+let APP_THEME=ls.getItem('rb2Theme')||'green';
+function applyTheme(t){
+  APP_THEME=['green','blue','amber'].includes(t)?t:'green';
+  document.body.classList.remove('th-blue','th-amber');
+  if(APP_THEME!=='green')document.body.classList.add('th-'+APP_THEME);
+}
+applyTheme(APP_THEME);
+function setAppTheme(t){
+  applyTheme(t);
+  ls.setItem('rb2Theme',APP_THEME);
+  const names={green:'🌿 เขียวสวนยาง',blue:'🌊 น้ำเงินคราม',amber:'🌅 ส้มอำพัน'};
+  addActLog(`🎨 แอดมินเปลี่ยนธีมสีเป็น ${names[APP_THEME]}`);
+  saveAllData();
+  alert(`เปลี่ยนธีมสีเป็น "${names[APP_THEME]}" เรียบร้อยครับ`);
+}
+
 let pendingVer="",isReloading=false;
 let APP_HASH=ls.getItem('rb2AppHash')||DEF_APP_HASH;
 let ADMIN_HASH=ls.getItem('rb2AdmHash')||DEF_ADM_HASH;
@@ -735,6 +782,8 @@ function refreshCurrentView(){
 }
 async function applyCloudData(d){
   if(!d)return false;
+if(d.appTheme&&d.appTheme!==APP_THEME){applyTheme(d.appTheme);ls.setItem('rb2Theme',APP_THEME);}
+
   if(d.appVer&&!isReloading){
     if(!ls.getItem('rb2AppVer')){APP_VER=d.appVer;ls.setItem('rb2AppVer',APP_VER);}
     else if(d.appVer!==APP_VER){pendingVer=d.appVer;checkPendingUpdate();if(pendingVer)return false;}
@@ -871,7 +920,8 @@ async function syncCloud(push){
       let res=await fetch(FB_URL,{
         method:'PUT',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({appVer:pendingVer||APP_VER,appHash:APP_HASH,adminHash:ADMIN_HASH,actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:curP.W,H:curP.H})
+        body:JSON.stringify({appVer:pendingVer||APP_VER,appTheme:APP_THEME,
+,appHash:APP_HASH,adminHash:ADMIN_HASH,actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:curP.W,H:curP.H})
       });
       if(!res.ok)throw 0;
       lastSaveTime=Date.now();ls.removeItem('rb2Dirty');ls.removeItem('rb2ClearLogs');
@@ -1450,7 +1500,7 @@ async function pushDirectToCloud(){
       method:'PUT',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        appVer:pendingVer||APP_VER,
+        appVer:pendingVer||APP_VER,appTheme:APP_THEME,
         appHash:APP_HASH,
         adminHash:ADMIN_HASH,
         actLogs:ACT_LOGS,
