@@ -18,6 +18,7 @@ input,select,textarea{width:100%;max-width:100%;min-width:0;display:block;paddin
 input[type="date"]{min-height:46px}
 .yel{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .yel::placeholder{color:#78909c;opacity:1;font-weight:bold}
+.pur{background:#f3e5f5;border-color:#ab47bc;color:#6a1b9a}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .g2>div{min-width:0}
 button{width:100%;max-width:100%;padding:10px 6px;font-size:15px;font-weight:bold;border:0;border-radius:8px;color:#fff;margin-top:8px;cursor:pointer}
@@ -29,14 +30,8 @@ button{width:100%;max-width:100%;padding:10px 6px;font-size:15px;font-weight:bol
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
 th,td{border:1px solid #ccc;padding:5px 4px;text-align:right;white-space:nowrap}
 th{background:#e8f5e9;text-align:center}
-@media(min-width:600px){
-  body{padding:16px}
-  .box{padding:18px}
-  table{font-size:15px}
-  th,td{padding:8px 6px}
-}
-
-.w-card{border:1px solid #ddd;padding:10px;border-radius:8px;margin-bottom:10px;background:#fafafa}
+@media(min-width:600px){body{padding:16px}.box{padding:18px}table{font-size:15px}th,td{padding:8px 6px}}
+.w-card,.chk-row{border:1px solid #ddd;padding:10px;border-radius:8px;margin-bottom:8px;background:#fafafa}
 .w-top{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px;margin-bottom:6px}
 .click-row{cursor:pointer}.click-row:active{background:#e3f2fd}
 .detail-box{margin-top:12px;padding:8px;background:#f9fbe7;border:2px solid #c0ca33;border-radius:8px;overflow-x:auto;max-width:100%}
@@ -50,11 +45,9 @@ th{background:#e8f5e9;text-align:center}
 .plot-bar select{padding:6px 8px;font-size:16px;border:1px solid #2e7d32;background:#fff;color:#1b5e20}
 .login-box{width:100%;max-width:400px;margin:40px auto;background:#fff;padding:24px 16px;border-radius:14px;box-shadow:0 4px 14px #0002;text-align:center}
 .pin-inp{text-align:center;font-size:26px;letter-spacing:6px;margin:14px 0}
-.chk-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px;background:#fafafa;cursor:pointer}
+.chk-row{display:flex;align-items:center;gap:10px;cursor:pointer}
 .chk-row input{width:22px;height:22px;margin:0;-webkit-appearance:checkbox;appearance:checkbox;flex-shrink:0}
-.slip-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
 .slip-portrait{display:block;margin-bottom:18px;overflow-x:auto;max-width:100%}
-@media(max-width:520px){.slip-pair{grid-template-columns:1fr}}
 .slip-card{border:1px solid #bbb;background:#fff;color:#111;font-size:15px;display:flex;flex-direction:column}
 .slip-hdr{background:#1b4d2e;color:#fff;text-align:center;font-size:20px;font-weight:bold;padding:12px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .slip-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
@@ -68,9 +61,8 @@ th{background:#e8f5e9;text-align:center}
 .sum-box{border:1px solid #a5d6a7;background:#f1f8e9;padding:8px 10px;border-radius:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sum-box span{display:block;font-size:12px;color:#33691e}
 .sum-box b{display:block;font-size:16px;color:#1b5e20;margin-top:2px}
-.sum-box.hi{background:#fff8e1;border-color:#ffcc80}
-.sum-box.hi span{color:#e65100}
-.sum-box.hi b{color:#bf360c}
+.sum-box.hi{background:#fff8e1;border-color:#ffcc80}.sum-box.hi span{color:#e65100}.sum-box.hi b{color:#bf360c}
+.sum-box.pu{background:#f3e5f5;border-color:#ce93d8}.sum-box.pu span{color:#6a1b9a}.sum-box.pu b{color:#4a148c}
 .sum-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
 .sum-tbl th,.sum-tbl td{border:1px solid #888;padding:5px 3px}
 .sum-tbl th{background:#1b4d2e;color:#fff;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -78,17 +70,13 @@ th{background:#e8f5e9;text-align:center}
 .admin-sec{background:#fff;padding:10px;border-radius:8px;border:1px solid #cfd8dc;margin-bottom:10px}
 .admin-sec h3{margin:0 0 8px;font-size:16px;color:#263238}
 .log-list{max-height:220px;overflow-y:auto;border:1px solid #cfd8dc;border-radius:6px;padding:6px;background:#fafafa;font-size:12px}
-.log-item{padding:6px 4px;border-bottom:1px dashed #cfd8dc;line-height:1.4}
-.log-item:last-child{border-bottom:0}
+.log-item{padding:6px 4px;border-bottom:1px dashed #cfd8dc;line-height:1.4}.log-item:last-child{border-bottom:0}
 .log-time{color:#546e7a;font-size:11px;display:block}
 .hide{display:none!important}
 .ios-alert-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.45);z-index:99999;display:flex;justify-content:center;align-items:center;padding:16px}
-.ios-alert-box{width:100%;max-width:290px;background:rgba(44,44,46,0.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.35);text-align:center;animation:iosPop 0.18s ease-out}
-@keyframes iosPop{0%{transform:scale(1.12);opacity:0}100%{transform:scale(1);opacity:1}}
-.ios-alert-msg{padding:24px 18px 22px;color:#ffffff;font-size:18px;font-weight:bold;line-height:1.4;white-space:pre-line}
+.ios-alert-box{width:100%;max-width:290px;background:rgba(44,44,46,0.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.35);text-align:center}
+.ios-alert-msg{padding:24px 18px 22px;color:#fff;font-size:18px;font-weight:bold;line-height:1.4;white-space:pre-line}
 .ios-alert-btn{width:100%;margin:0;padding:13px 10px;background:transparent;border:0;border-top:1px solid rgba(255,255,255,0.16);border-radius:0;color:#3b82f6;font-size:18px;font-weight:bold;cursor:pointer}
-.ios-alert-btn:active{background:rgba(255,255,255,0.1)}
-
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{width:210mm;max-width:none;overflow:visible;background:#fff!important;margin:0!important;padding:0!important}
@@ -96,50 +84,18 @@ th{background:#e8f5e9;text-align:center}
   #appMain,#p6{display:block!important;max-width:none!important;width:210mm!important;margin:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;background:#fff!important}
   .slip-page{width:210mm;height:282mm;padding:10mm;display:flex!important;align-items:stretch;justify-content:center;page-break-after:always;break-after:page;overflow:hidden;box-sizing:border-box}
   .slip-page:last-child{page-break-after:auto;break-after:auto}
-  .slip-portrait{display:block!important;width:100%;height:100%;margin:0;overflow:visible}
-
-  /* ขยายขนาดตัวอักษรใบสลิปคนงาน */
-  .slip-portrait .slip-hdr{font-size:32px;padding:18px 12px}
-  .slip-portrait .slip-body{padding:24px 28px}
-  .slip-portrait .slip-plot{font-size:22px;margin-bottom:6px}
-  .slip-portrait .slip-sub{font-size:23px;margin-bottom:18px}
-  .slip-portrait .slip-name{font-size:34px;margin-bottom:20px}
-  .slip-portrait .slip-line{font-size:25px;padding:10px 0}
+  .slip-portrait,.slip-card{display:block!important;width:100%;height:100%;margin:0;overflow:visible}
+  .slip-portrait .slip-hdr{font-size:32px;padding:18px 12px}.slip-portrait .slip-body{padding:24px 28px}
+  .slip-portrait .slip-plot{font-size:22px;margin-bottom:6px}.slip-portrait .slip-sub{font-size:23px;margin-bottom:18px}
+  .slip-portrait .slip-name{font-size:34px;margin-bottom:20px}.slip-portrait .slip-line{font-size:25px;padding:10px 0}
   .slip-portrait .slip-net{font-size:30px;padding-top:16px;border-top:2px solid #999;margin-top:10px}
   .slip-portrait .slip-note{font-size:22px;padding:14px;margin-top:20px}
-
-  /* ขยายขนาดตัวอักษรใบสรุปยอดขายประจำวัน */
-  .slip-portrait .sum-grid{gap:12px;margin-bottom:16px}
-  .slip-portrait .sum-box{padding:12px 14px}
-  .slip-portrait .sum-box span{font-size:17px}
-  .slip-portrait .sum-box b{font-size:24px}
-  .slip-portrait .sum-tbl{font-size:17px}
-  .slip-portrait .sum-tbl th,.slip-portrait .sum-tbl td{padding:9px 6px}
-
-  .slip-card{width:100%;height:100%}
+  .slip-portrait .sum-grid{gap:12px;margin-bottom:16px}.slip-portrait .sum-box{padding:12px 14px}
+  .slip-portrait .sum-box span{font-size:17px}.slip-portrait .sum-box b{font-size:24px}
+  .slip-portrait .sum-tbl{font-size:17px}.slip-portrait .sum-tbl th,.slip-portrait .sum-tbl td{padding:9px 6px}
 }
-/* ธีมสีน้ำเงินคราม */
-body.th-blue{background:#eef3f8}
-body.th-blue h2,body.th-blue .big,body.th-blue .plot-bar span,body.th-blue .plot-bar select{color:#0d47a1}
-body.th-blue .bm{color:#0d47a1;border-color:#0d47a1}
-body.th-blue .bm.act{background:#0d47a1;color:#fff}
-body.th-blue .bg{background:#1565c0}
-body.th-blue .bb{background:#0277bd}
-body.th-blue .plot-bar{background:#e3f2fd;border-color:#1565c0}
-body.th-blue .plot-bar select{border-color:#1565c0}
-body.th-blue th{background:#e3f2fd}
-
-/* ธีมสีส้มอำพัน */
-body.th-amber{background:#f7f3ee}
-body.th-amber h2,body.th-amber .big,body.th-amber .plot-bar span,body.th-amber .plot-bar select{color:#bf360c}
-body.th-amber .bm{color:#bf360c;border-color:#bf360c}
-body.th-amber .bm.act{background:#bf360c;color:#fff}
-body.th-amber .bg{background:#d84315}
-body.th-amber .bb{background:#ef6c00}
-body.th-amber .plot-bar{background:#fbe9e7;border-color:#d84315}
-body.th-amber .plot-bar select{border-color:#d84315}
-body.th-amber th{background:#fbe9e7}
-
+body.th-blue{background:#eef3f8}body.th-blue h2,body.th-blue .big,body.th-blue .plot-bar span,body.th-blue .plot-bar select,body.th-blue .bm{color:#0d47a1}body.th-blue .bm{border-color:#0d47a1}body.th-blue .bm.act{background:#0d47a1;color:#fff}body.th-blue .bg{background:#1565c0}body.th-blue .bb{background:#0277bd}body.th-blue .plot-bar{background:#e3f2fd;border-color:#1565c0}body.th-blue th{background:#e3f2fd}
+body.th-amber{background:#f7f3ee}body.th-amber h2,body.th-amber .big,body.th-amber .plot-bar span,body.th-amber .plot-bar select,body.th-amber .bm{color:#bf360c}body.th-amber .bm{border-color:#bf360c}body.th-amber .bm.act{background:#bf360c;color:#fff}body.th-amber .bg{background:#d84315}body.th-amber .bb{background:#ef6c00}body.th-amber .plot-bar{background:#fbe9e7;border-color:#d84315}body.th-amber th{background:#fbe9e7}
 </style>
 </head>
 <body>
@@ -185,6 +141,10 @@ body.th-amber th{background:#fbe9e7}
 <div><label>คนงาน (%)</label><input type="number" inputmode="numeric" id="wp" value="40" oninput="calc(0)"></div>
 <div><label>หักสะสม (%)</label><input type="number" inputmode="numeric" id="sp" value="10" oninput="calc(0)"></div>
 </div>
+<div class="g2">
+<div><label style="color:#6a1b9a">คนกลางฝั่งคนงาน (บ./กก.)</label><input type="number" inputmode="decimal" step="0.01" id="mwRate" class="pur" placeholder="0" oninput="calc(1)"></div>
+<div><label style="color:#6a1b9a">คนกลางฝั่งเจ้าของ (บ./กก.)</label><input type="number" inputmode="decimal" step="0.01" id="moRate" class="pur" placeholder="0" oninput="calc(1)"></div>
+</div>
 <label>ราคายาง (บาท/กก.)</label>
 <input type="number" inputmode="decimal" id="prc" placeholder="เช่น 42" oninput="calc(0)">
 <label>ชื่อคนงาน</label>
@@ -199,7 +159,9 @@ body.th-amber th{background:#fbe9e7}
 <div class="row"><span>รายได้คนงาน:</span><b id="vInc">0 บ.</b></div>
 <label style="color:#e65100">หักสะสม (แก้ตัวเลขได้)</label>
 <input type="number" inputmode="decimal" id="mSav" class="yel" placeholder="0" oninput="calc(1)">
-<div class="row"><span>จ่ายสุทธิ:</span><span class="big" id="vNet">0 บ.</span></div>
+<div class="row" style="color:#6a1b9a"><span>หักคนกลาง (คนงาน <span id="vMwRate">0</span> + เจ้าของ <span id="vMoRate">0</span> บ./กก.):</span><b><span id="vMidW">0</span> + <span id="vMidO">0</span> = <span id="vMidTot">0</span> บ.</b></div>
+<div class="row"><span>คนงานรับสุทธิ:</span><span class="big" id="vNet">0 บ.</span></div>
+<div class="row"><span>เจ้าของสวนคงเหลือสุทธิ:</span><b style="color:#1b5e20;font-size:18px" id="vOwnNet">0 บ.</b></div>
 <div class="row" style="border:0"><span>สะสมเดิม (<span id="vOld">0</span>) ➔ ใหม่:</span><b style="color:#0d47a1" id="vNew">0 บ.</b></div>
 <button type="button" id="btnSave" class="bg" onclick="save()">💾 บันทึกยอดเงินนี้</button>
 <button type="button" id="btnCancelEdit" class="br hide" onclick="cancelEdit()">❌ ยกเลิกการแก้ไข</button>
@@ -236,7 +198,6 @@ body.th-amber th{background:#fbe9e7}
 <button type="button" style="background:#bf360c;margin:0;padding:8px 4px;font-size:13px" onclick="setAppTheme('amber')">🌅 ส้มอำพัน</button>
 </div>
 </div>
-
 <h3>🚀 อัปเดตทุกเครื่อง</h3>
 <button type="button" class="bo" style="font-size:14px;margin-top:0" onclick="forceUpdateAll()">📢 บังคับรีเฟรชทุกเครื่อง</button>
 <div style="font-size:12px;color:#546e7a;margin-top:6px">* กดหลังอัปไฟล์ขึ้นโฮสต์แล้ว</div>
@@ -257,8 +218,7 @@ body.th-amber th{background:#fbe9e7}
 </div>
 <div class="admin-sec">
 <h3>📱 ชื่ออุปกรณ์ทั้งหมด</h3>
-<div id="devListBox" style="margin-top:6px;max-height:310px;overflow-y:auto;padding-right:4px">
-</div>
+<div id="devListBox" style="margin-top:6px;max-height:310px;overflow-y:auto;padding-right:4px"></div>
 </div>
 <div class="admin-sec">
 <h3>🔑 เปลี่ยนรหัสผ่านบัญชี</h3>
@@ -289,7 +249,6 @@ body.th-amber th{background:#fbe9e7}
 <button type="button" class="br" style="font-size:14px" onclick="factoryResetPlot()">3. Factory Reset แปลงนี้</button>
 </div>
 </div>
-
 </div>
 <div id="p3" class="box hide no-print" style="overflow-x:auto">
 <h2>📊 สรุปยอดขายรายปี</h2>
@@ -351,12 +310,7 @@ function closeIosAlert(){
   }
 }
 const ls=localStorage;
-const FB_URL=
-"https://seeview-rubber-"
-+"default-rtdb."
-+"asia-southeast1."
-+"firebasedatabase.app"
-+"/rubberData2.json";
+const FB_URL="https://firebasedatabase.app";
 const DEF_APP_HASH="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
 const DEF_ADM_HASH="9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0";
 
@@ -472,7 +426,6 @@ async function pingDeviceOnline(){
     if(res.ok)ls.setItem('rb2DevSynced','1');
   }catch(e){}
 }
-
 function formatLastSeen(last,now){
   if(!last)return'ไม่ทราบเวลา';
   let dt=new Date(last).toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -500,27 +453,19 @@ function renderDeviceList(){
   }
   let now=Date.now();
   $('devListBox').innerHTML=keys.map(k=>{
-    let d=DEVICES[k];
-    let isMe=k===DEV_ID;
-    let lastTxt=formatLastSeen(d.last,now);
+    let d=DEVICES[k],isMe=k===DEV_ID,lastTxt=formatLastSeen(d.last,now);
     let delBtn=isMe?'':`<button type="button" class="br" style="width:auto;margin:0;padding:6px 8px;font-size:13px" onclick="adminDelDev('${k}')">🗑️</button>`;
     return`<div style="border:1px solid #cfd8dc;padding:8px;border-radius:6px;margin-bottom:6px;background:#fafafa"><div style="font-size:12px;color:#37474f;margin-bottom:4px"><b>${d.type}</b><span style="color:#2e7d32;font-weight:bold">${isMe?' (เครื่องนี้)':''}</span><div id="dvtime_${k}" style="font-size:11px;color:#78909c">ใช้งานล่าสุด: ${lastTxt}</div></div><div style="display:flex;gap:4px"><input type="text" id="dvinp_${k}" value="${d.name||''}" style="font-size:15px;padding:6px 8px"><button type="button" class="bg" style="width:auto;margin:0;padding:6px 10px;font-size:13px;white-space:nowrap" onclick="adminRenameDev('${k}')">💾 บันทึก</button>${delBtn}</div></div>`;
   }).join('');
 }
 function adminRenameDev(k){
-  let el=$('dvinp_'+k);
-  if(!el)return;
-  let nm=String(el.value||"").trim();
-  if(!nm)return alert("กรุณากรอกชื่อเล่นเครื่องครับ");
-  let oldNm=DEVICES[k]?.name||"";
-  if(oldNm===nm)return;
-  DEVICES[k].name=nm;
-  if(k===DEV_ID)ls.setItem('rb2DevName',nm);
+  let el=$('dvinp_'+k);if(!el)return;
+  let nm=String(el.value||"").trim();if(!nm)return alert("กรุณากรอกชื่อเล่นเครื่องครับ");
+  let oldNm=DEVICES[k]?.name||"";if(oldNm===nm)return;
+  DEVICES[k].name=nm;if(k===DEV_ID)ls.setItem('rb2DevName',nm);
   ls.setItem('rb2Devices',JSON.stringify(DEVICES));
   addActLog(`📱 แอดมินเปลี่ยนชื่ออุปกรณ์ "${oldNm}" ➔ "${nm}"`);
-  saveAllData();
-  renderDeviceList();
-  alert("เปลี่ยนชื่อเรียบร้อยครับ");
+  saveAllData();renderDeviceList();alert("เปลี่ยนชื่อเรียบร้อยครับ");
 }
 async function adminDelDev(k){
   if(k===DEV_ID)return;
@@ -529,17 +474,11 @@ async function adminDelDev(k){
   let dd=JSON.parse(ls.getItem('rb2DelDevs')||'[]');
   if(!dd.includes(k))dd.push(k);
   ls.setItem('rb2DelDevs',JSON.stringify(dd));
-  delete DEVICES[k];
-  ls.setItem('rb2Devices',JSON.stringify(DEVICES));
-  addActLog(`🗑️ แอดมินลบอุปกรณ์ "${nm}"`);
-  renderDeviceList();
-  try{
-    let u=FB_URL.replace('/rubberData2.json',`/rubberData2/devices/${k}.json`);
-    await fetch(u,{method:'DELETE'});
-  }catch(e){}
+  delete DEVICES[k];ls.setItem('rb2Devices',JSON.stringify(DEVICES));
+  addActLog(`🗑️ แอดมินลบอุปกรณ์ "${nm}"`);renderDeviceList();
+  try{await fetch(FB_URL.replace('/rubberData2.json',`/rubberData2/devices/${k}.json`),{method:'DELETE'});}catch(e){}
   saveAllData();
 }
-
 function addActLog(msg){
   let d=new Date();
   let tm=d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'2-digit'})+" "+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
@@ -554,17 +493,14 @@ function renderActLogs(){
 }
 function clearActLogs(){
   if(!confirm("⚠️ ยืนยันการล้างประวัติ?"))return;
-  ACT_LOGS=[];
-  ls.setItem('rb2ActLogs','[]');
-  ls.setItem('rb2ClearLogs','1');
+  ACT_LOGS=[];ls.setItem('rb2ActLogs','[]');ls.setItem('rb2ClearLogs','1');
   renderActLogs();saveAllData();
 }
 async function refreshActLogs(){
   if(!$('actLogBox'))return;
   $('actLogBox').innerHTML=`<p style="color:#1565c0;text-align:center;margin:10px 0">⏳ กำลังดึงข้อมูล...</p>`;
   await syncCloud(ls.getItem('rb2Dirty')==='1'?1:0);
-  renderActLogs();
-  renderDeviceList();
+  renderActLogs();renderDeviceList();
 }
 function getThaiToday(){
   let d=new Date(Date.now()+7*3600000);
@@ -696,7 +632,7 @@ const getCurPlot=()=>PLOTS.find(x=>x.id===curPlotId)||(curPlotId=getActivePlots(
 const getW=()=>getCurPlot().W;
 const setW=a=>getCurPlot().W=a;
 const getH=()=>getCurPlot().H;
-let S={tot:0,inc:0,sav:0,net:0,newS:0};
+let S={tot:0,inc:0,sav:0,ded:0,mwRate:0,moRate:0,midW:0,midO:0,midTot:0,net:0,ownNet:0,newS:0};
 let editIdx=-1,editFromTab=4,curSlipItems=[],curTab=1;
 $('dt').value=getThaiToday();
 let isSyncing=false,fbStream=null,lastSaveTime=0;
@@ -755,812 +691,734 @@ function mergeCloudPlots(cloudArr){
   ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));
   return addedCnt;
 }
-function renderPlotSelector(){
-  let act=getActivePlots();
-  if(!act.some(p=>p.id===curPlotId)){curPlotId=act.at(0).id;ls.setItem('rb2CurPlotId',curPlotId);}
-  $('plotBar').classList.toggle('hide',act.length<=1);
-  $('plotSel').innerHTML=act.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
-  $('plotSel').value=curPlotId;
-  $('renamePlotInp').value=getCurPlot().name;
-  $('admPlotName').innerText=getCurPlot().name;
+function applyCloudMeta(d){
+  if(!d)return;
+  if(d.theme&&d.theme!==APP_THEME){APP_THEME=d.theme;ls.setItem('rb2Theme',APP_THEME);applyTheme(APP_THEME);}
+  if(d.appVer&&d.appVer!==APP_VER){pendingVer=d.appVer;checkPendingUpdate();}
+  if(d.appHash&&isSha256(d.appHash)){APP_HASH=d.appHash.toLowerCase();ls.setItem('rb2AppHash',APP_HASH);if($('curPinDisplay'))$('curPinDisplay').innerText="เข้ารหัสปลอดภัยแล้ว 🔒";}
+  if(d.adminHash&&isSha256(d.adminHash)){ADMIN_HASH=d.adminHash.toLowerCase();ls.setItem('rb2AdmHash',ADMIN_HASH);if($('curAdminPinDisplay'))$('curAdminPinDisplay').innerText="เข้ารหัสปลอดภัยแล้ว 🔒";}
+  if(d.devices&&typeof d.devices==='object'){
+    let dd=new Set(JSON.parse(ls.getItem('rb2DelDevs')||'[]'));
+    let merged={};
+    Object.keys(d.devices).forEach(k=>{if(!dd.has(k))merged[k]=d.devices[k];});
+    if(DEVICES[DEV_ID]&&!dd.has(DEV_ID))merged[DEV_ID]=DEVICES[DEV_ID];
+    DEVICES=merged;
+    ls.setItem('rb2Devices',JSON.stringify(DEVICES));
+    renderDeviceList();
+  }
+  if(Array.isArray(d.logs)&&ls.getItem('rb2ClearLogs')!=='1'){
+    let seen=new Set(),all=[...ACT_LOGS,...d.logs],res=[];
+    for(let x of all){
+      let k=x.t+'|'+(x.dev||'')+'|'+x.m;
+      if(!seen.has(k)){seen.add(k);res.push(x);}
+    }
+    ACT_LOGS=res.slice(0,100);
+    ls.setItem('rb2ActLogs',JSON.stringify(ACT_LOGS));
+    renderActLogs();
+  }
+}
+function renderPlotUI(){
+  let bar=$('plotBar'),sel=$('plotSel'),act=getActivePlots();
+  if(act.length>1){
+    bar.classList.remove('hide');
+    sel.innerHTML=act.map(p=>`<option value="${p.id}"${p.id===curPlotId?' selected':''}>${p.name}</option>`).join('');
+  }else bar.classList.add('hide');
+  let cp=getCurPlot();
+  $('p1Title').innerText="🌳 จดขายขี้ยางก้อน 🌳";
+  if($('renamePlotInp'))$('renamePlotInp').value=cp.name;
+  if($('admPlotName'))$('admPlotName').innerText=cp.name;
   renderHiddenPlots();
+}
+
+function switchPlot(id){
+  if(editIdx>=0)cancelEdit();
+  curPlotId=id;ls.setItem('rb2CurPlotId',id);
+  renderPlotUI();refreshAll();
+}
+function setSyncUI(msg,bg,col){
+  let el=$('syncStatus');if(!el)return;
+  el.innerText=msg;el.style.background=bg;el.style.color=col;
+}
+function startRealtimeSync(){
+  if(fbStream)fbStream.close();
+  try{
+    fbStream=new EventSource(FB_URL);
+    fbStream.addEventListener('put',e=>{
+      if(Date.now()-lastSaveTime<3000)return;
+      let msg=JSON.parse(e.data);
+      if(msg.path==='/'&&msg.data){
+        applyCloudMeta(msg.data);
+        if(msg.data.plots){
+          if(ls.getItem('rb2Dirty')==='1'){
+            syncCloud(1);
+          }else{
+            mergeCloudPlots(msg.data.plots);
+            refreshAll();
+            setSyncUI("🟢 อัปเดตข้อมูลสดอัตโนมัติ (ออนไลน์)","#e8f5e9","#1b5e20");
+          }
+        }
+      }else if(msg.path&&msg.path.startsWith('/devices/')&&msg.data){
+        let dk=msg.path.split('/')[2];
+        let dd=new Set(JSON.parse(ls.getItem('rb2DelDevs')||'[]'));
+        if(dk&&!dd.has(dk)){
+          DEVICES[dk]=msg.data;
+          if(dk===DEV_ID&&msg.data.name)ls.setItem('rb2DevName',msg.data.name);
+          ls.setItem('rb2Devices',JSON.stringify(DEVICES));
+          renderDeviceList();
+        }
+      }else if(msg.path&&msg.path.startsWith('/devices/')&&msg.data===null){
+        let dk=msg.path.split('/')[2];
+        if(dk){
+          delete DEVICES[dk];
+          ls.setItem('rb2Devices',JSON.stringify(DEVICES));
+          renderDeviceList();
+          if(dk===DEV_ID&&ls.getItem('rb2DevSynced')==='1'){
+            ls.removeItem('rb2DevName');
+            ls.removeItem('rb2DevSynced');
+            DEV_ID='dev_'+Date.now()+'_'+Math.floor(Math.random()*1000);
+            ls.setItem('rb2DevId',DEV_ID);
+            lockApp();
+          }
+        }
+      }else if(msg.path==='/theme'&&msg.data){
+        applyCloudMeta({theme:msg.data});
+      }else if(msg.path==='/appVer'&&msg.data){
+        applyCloudMeta({appVer:msg.data});
+      }else if(msg.path==='/logs'&&Array.isArray(msg.data)){
+        applyCloudMeta({logs:msg.data});
+      }
+    });
+  }catch(e){}
+}
+async function syncCloud(push=0){
+  if(isSyncing)return;
+  if(!navigator.onLine){
+    setSyncUI("🟠 ออฟไลน์ (บันทึกในเครื่องแล้ว)","#fff3e0","#e65100");
+    return;
+  }
+  isSyncing=true;
+  setSyncUI(push?"⏳ กำลังบันทึกขึ้นฐานข้อมูล...":"⏳ กำลังดึงข้อมูลล่าสุด...","#e3f2fd","#0d47a1");
+  try{
+    let res=await fetch(FB_URL);
+    let d=await res.json();
+    let needPush=push===1||ls.getItem('rb2Dirty')==='1';
+    if(d){
+      applyCloudMeta(d);
+      if(d.plots){
+        let added=mergeCloudPlots(d.plots);
+        if(added>0)needPush=true;
+        refreshAll();
+      }else needPush=true;
+    }else needPush=true;
+    if(needPush){
+      lastSaveTime=Date.now();
+      let dd=new Set(JSON.parse(ls.getItem('rb2DelDevs')||'[]'));
+      let devMap={};
+      if(d&&d.devices&&typeof d.devices==='object'){
+        Object.keys(d.devices).forEach(k=>{if(!dd.has(k))devMap[k]=d.devices[k];});
+      }
+      Object.keys(DEVICES).forEach(k=>{if(!dd.has(k))devMap[k]=DEVICES[k];});
+      DEVICES=devMap;
+      ls.setItem('rb2Devices',JSON.stringify(DEVICES));
+      ls.removeItem('rb2DelDevs');
+      let logsToSave=ls.getItem('rb2ClearLogs')==='1'?[]:ACT_LOGS;
+      ls.removeItem('rb2ClearLogs');
+      let payload={plots:PLOTS,appHash:APP_HASH,adminHash:ADMIN_HASH,logs:logsToSave,appVer:APP_VER,theme:APP_THEME,devices:devMap,updated:Date.now()};
+      let putRes=await fetch(FB_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      if(!putRes.ok)throw new Error("บันทึกไม่สำเร็จ");
+      ls.removeItem('rb2Dirty');
+    }
+    setSyncUI("🟢 ซิงค์ออนไลน์สำเร็จ (อัปเดตสดอัตโนมัติ)","#e8f5e9","#1b5e20");
+    if(!fbStream)startRealtimeSync();
+  }catch(e){
+    setSyncUI("🔴 ซิงค์ขัดข้อง (ข้อมูลอยู่ในเครื่องแล้ว)","#ffebee","#c62828");
+  }
+  isSyncing=false;
+  checkPendingUpdate();
+}
+function saveAllData(){
+  ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));
+  ls.setItem('rb2Dirty','1');
+  syncCloud(1);
+}
+window.addEventListener('online',()=>{syncCloud(1);pingDeviceOnline();});
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&ls.getItem('rb2AuthHash')===APP_HASH){
+    pingDeviceOnline();
+    syncCloud(ls.getItem('rb2Dirty')==='1'?1:0);
+    if(!fbStream)startRealtimeSync();
+    checkPendingUpdate();
+  }
+});
+setInterval(()=>{
+  if(!document.hidden&&ls.getItem('rb2AuthHash')===APP_HASH){
+    pingDeviceOnline();
+    syncCloud(ls.getItem('rb2Dirty')==='1'?1:0);
+    checkPendingUpdate();
+  }
+},15000);
+setInterval(updateDeviceTimes,1000);
+function init(){
+  renderPlotUI();fillW();calc(0);renderW();fillYears();fillPersonDropdown();renderYear();renderPerson();
+  if($('curPinDisplay'))$('curPinDisplay').innerText="เข้ารหัสปลอดภัยแล้ว 🔒";
+  if($('curAdminPinDisplay'))$('curAdminPinDisplay').innerText="เข้ารหัสปลอดภัยแล้ว 🔒";
+  renderActLogs();renderDeviceList();
+}
+function refreshAll(){
+  let curW=$('wSel').value;
+  fillW();
+  if(curW&&getW().some(x=>x.id==curW))$('wSel').value=curW;
+  calc(0);renderW();fillYears();fillPersonDropdown();
+  if(curTab===3)renderYear();
+  if(curTab===4)renderPerson();
+  if(curTab===5)renderDaily();
+  if(curTab===6)fillPrintDates();
+}
+function tab(n){
+  curTab=n;
+  [1,2,3,4,5,6].forEach(i=>{
+    $('p'+i).classList.toggle('hide',i!==n);
+    $('m'+i).classList.toggle('act',i===n);
+  });
+  if(n===2){renderW();renderActLogs();renderDeviceList();renderPlotUI();}
+  if(n===3){fillYears();renderYear();}
+  if(n===4){fillPersonDropdown();fillYears();renderPerson();}
+  if(n===5){fillYears();renderDaily();}
+  if(n===6){fillPrintDates();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function fillW(){
+  let W=getW();
+  $('wSel').innerHTML=W.map(x=>`<option value="${x.id}">${stripNum(x.n)}</option>`).join('');
+}
+
+
+// ===== ระบบจัดการรายการหักอื่นๆ หลายรายการ =====
+function addDedRow(desc="",amt=""){
+  let div=document.createElement('div');
+  div.className='ded-item';
+  div.style.cssText='display:grid;grid-template-columns:1.4fr 1fr 40px;gap:6px;margin-bottom:6px;align-items:center';
+  div.innerHTML=`<input type="text" class="ded-desc" placeholder="ชื่อรายการ (เช่น ปุ๋ย)" value="${String(desc).replace(/"/g,'&quot;')}" style="font-size:15px;padding:8px" oninput="calc(1)"><input type="number" inputmode="decimal" class="ded-amt" placeholder="จำนวนเงิน" value="${amt}" style="font-size:15px;padding:8px;background:#ffebee;border-color:#ef9a9a;color:#b71c1c" oninput="calc(1)"><button type="button" class="br" style="margin:0;padding:8px 0;font-size:15px" onclick="this.parentElement.remove();calc(1)">✕</button>`;
+  $('dedList').appendChild(div);
+  calc(1);
+}
+function getDedItems(){
+  let items=[];
+  document.querySelectorAll('#dedList .ded-item').forEach(el=>{
+    let d=el.querySelector('.ded-desc').value.trim();
+    let a=+(el.querySelector('.ded-amt').value)||0;
+    if(d||a>0)items.push({d:d||"หักอื่นๆ",a:a});
+  });
+  return items;
+}
+function setDedItems(items){
+  $('dedList').innerHTML="";
+  if(Array.isArray(items)&&items.length){
+    items.forEach(x=>addDedRow(x.d||"",x.a||""));
+  }
+}
+
+// ===== ฟังก์ชันคำนวณยอด (เพิ่มคนกลาง 2 ฝั่ง: คนงาน / เจ้าของสวน) =====
+function calc(m){
+  let W=getW(),H=getH(),w=W.find(x=>x.id==$('wSel').value)||W[0]||{id:0,n:"",s:0};
+  let oldS=w.s;
+  if(editIdx>=0&&H[editIdx]&&H[editIdx].wid==w.id)oldS=w.s-H[editIdx].s;
+  let wt=+$('wt').value||0,prc=+$('prc').value||0,wp=+$('wp').value||0,sp=+$('sp').value||0;
+  let mwRate=+$('mwRate').value||0,moRate=+$('moRate').value||0;
+  let dedItems=getDedItems();
+  let ded=dedItems.reduce((sum,x)=>sum+(+x.a||0),0);
+
+  let tot=wt*prc,inc=tot*(wp/100);
+  let sav=m?+$('mSav').value:Math.round(inc*(sp/100));
+  if(!m)$('mSav').value=sav||"";
+
+  let midW=wt*mwRate;
+  let midO=wt*moRate;
+  let midTot=midW+midO;
+
+  let net=inc-sav-ded-midW;
+  let ownNet=(tot-inc)-midO;
+
+  S={tot,inc,sav,ded,mwRate,moRate,midW,midO,midTot,net,ownNet,newS:oldS+sav};
+  $('vTot').innerText=tot.toLocaleString(undefined,{maximumFractionDigits:2})+" บ.";
+  $('vInc').innerText=inc.toLocaleString(undefined,{maximumFractionDigits:2})+" บ.";
+  $('vMwRate').innerText=mwRate.toLocaleString(undefined,{maximumFractionDigits:2});
+  $('vMoRate').innerText=moRate.toLocaleString(undefined,{maximumFractionDigits:2});
+  $('vMidW').innerText=midW.toLocaleString(undefined,{maximumFractionDigits:2});
+  $('vMidO').innerText=midO.toLocaleString(undefined,{maximumFractionDigits:2});
+  $('vMidTot').innerText=midTot.toLocaleString(undefined,{maximumFractionDigits:2});
+  $('vNet').innerText=net.toLocaleString(undefined,{maximumFractionDigits:2})+" บ.";
+  $('vOwnNet').innerText=ownNet.toLocaleString(undefined,{maximumFractionDigits:2})+" บ.";
+  $('vOld').innerText=oldS.toLocaleString();
+  $('vNew').innerText=S.newS.toLocaleString();
+}
+function save(){
+  let wt=+$('wt').value,prc=+$('prc').value,dt=$('dt').value;
+  if(!wt||!prc||!dt)return alert("กรุณากรอกข้อมูลให้ครบ!");
+  let W=getW(),H=getH(),cp=getCurPlot();
+  let w=W.find(x=>x.id==$('wSel').value);
+  let wp=+$('wp').value||0,sp=+$('sp').value||0;
+  let dedItems=getDedItems();
+  let dedTxt=dedItems.map(x=>`${x.d} ${x.a.toLocaleString()}`).join(', ');
+  let cleanWn=stripNum(w.n);
+  let rid=editIdx>=0&&H[editIdx]?H[editIdx].rid:('r_'+Date.now()+'_'+Math.floor(Math.random()*1000));
+  let nt=editIdx>=0&&H[editIdx]?(H[editIdx].nt||""):"";
+  let rec={rid,d:dt,wid:w.id,wn:cleanWn,w:wt,p:prc,wp,sp,mwRate:S.mwRate,moRate:S.moRate,midW:S.midW,midO:S.midO,midTot:S.midTot,ownNet:S.ownNet,tot:S.tot,inc:S.inc,s:S.sav,ded:S.ded,dedItems:dedItems,nt:nt,net:S.net};
+  if(editIdx>=0){
+    let old=H[editIdx],oldW=W.find(x=>x.id==old.wid);
+    if(oldW)oldW.s-=old.s;
+    w.s+=S.sav;H[editIdx]=rec;
+    let ed=JSON.parse(ls.getItem('rb2EditRids')||'[]');
+    if(!ed.includes(rid)){ed.push(rid);ls.setItem('rb2EditRids',JSON.stringify(ed));}
+    addActLog(`✏️ [${cp.name}] แก้ไขยอดของ ${cleanWn} (วันที่ ${dt}) ยอดใหม่ ${wt} กก. รับสุทธิ ${S.net.toLocaleString()} บ.${dedTxt?' (หัก: '+dedTxt+')':''}`);
+    showIosAlert("แก้ไขเรียบร้อยแล้ว!",()=>{cancelEdit(true);});
+    return;
+  }else{
+    w.s=S.newS;H.unshift(rec);
+    addActLog(`📝 [${cp.name}] บันทึกขายยาง ${cleanWn} (วันที่ ${dt}) ${wt} กก. x ${prc} บ. รับสุทธิ ${S.net.toLocaleString()} บ.${dedTxt?' (หัก: '+dedTxt+')':''}`);
+    showIosAlert("บันทึกแล้ว!",()=>{
+      saveAllData();$('wt').value="";$('mSav').value="";$('mwRate').value="";$('moRate').value="";setDedItems([]);fillW();calc(0);
+    });
+  }
+}
+function startEdit(idx,fromTab){
+  let H=getH(),r=H[idx];if(!r)return;
+  editIdx=idx;editFromTab=fromTab;tab(1);
+  $('editBanner').classList.remove('hide');$('btnCancelEdit').classList.remove('hide');
+  $('btnSave').innerText="💾 บันทึกการแก้ไข";$('btnSave').className="bo";
+  $('dt').value=r.d;$('wp').value=r.wp||40;$('sp').value=r.sp||10;$('prc').value=r.p;$('wt').value=r.w;
+  $('mwRate').value=r.mwRate||"";
+  $('moRate').value=r.moRate||"";
+  if(Array.isArray(r.dedItems)&&r.dedItems.length){
+    setDedItems(r.dedItems);
+  }else if((+r.ded||0)>0){
+    setDedItems([{d:"หักอื่นๆ",a:+r.ded}]);
+  }else{
+    setDedItems([]);
+  }
+  fillW();$('wSel').value=r.wid;$('mSav').value=r.s;calc(1);
+}
+function cancelEdit(saved){
+  let back=editFromTab;editIdx=-1;
+  $('editBanner').classList.add('hide');$('btnCancelEdit').classList.add('hide');
+  $('btnSave').innerText="💾 บันทึกยอดเงินนี้";$('btnSave').className="bg";
+  $('wt').value="";$('mSav').value="";$('mwRate').value="";$('moRate').value="";setDedItems([]);$('dt').value=getThaiToday();
+  if(saved)saveAllData();
+  fillW();calc(0);if(saved)tab(back);
+}
+function delRec(idx,fromTab){
+  let W=getW(),H=getH(),cp=getCurPlot(),r=H[idx];if(!r)return;
+  if(!confirm(`⚠️ ลบรายการของ "${stripNum(r.wn)}" วันที่ ${r.d}?\n(ยอดสะสมจะถูกหักคืนอัตโนมัติ)`))return;
+  let w=W.find(x=>x.id==r.wid);if(w)w.s-=r.s;
+  if(r.rid){
+    let dl=JSON.parse(ls.getItem('rb2DelRids')||'[]');
+    if(!dl.includes(r.rid)){dl.push(r.rid);ls.setItem('rb2DelRids',JSON.stringify(dl));}
+  }
+  addActLog(`🗑️ [${cp.name}] ลบรายการขายของ ${stripNum(r.wn)} (วันที่ ${r.d}) จำนวน ${r.w} กก. รับสุทธิ ${r.net.toLocaleString()} บ.`);
+  H.splice(idx,1);saveAllData();fillW();calc(0);
+  if(fromTab===4)renderPerson();
+  if(fromTab===5)renderDaily();
+}
+function renderW(){
+  let W=getW();
+  $('wList').innerHTML=W.map((x,i)=>`<div class="w-card"><div class="w-top"><input type="text" id="wn${i}" value="${stripNum(x.n)}"><button type="button" class="br" style="margin:0;padding:8px" onclick="delW(${i})">ลบ</button></div><label style="margin:2px 0">ยอดสะสม (บาท):</label><input type="number" inputmode="decimal" id="ws${i}" class="yel" value="${x.s}"></div>`).join('');
+}
+function addW(){
+  let W=getW(),cp=getCurPlot(),nm="คนงานใหม่";
+  W.push({id:Date.now(),n:nm,s:0});
+  addActLog(`➕ [${cp.name}] เพิ่มคนงาน "${nm}"`);
+  renderW();
+}
+function delW(i){
+  let W=getW(),cp=getCurPlot();
+  if(W.length<2)return alert("ต้องมีอย่างน้อย 1 คน");
+  if(confirm("ลบรายชื่อนี้? (ประวัติเก่ายังอยู่และกู้คืนได้)")){
+    let rm=W[i];
+    if(rm&&rm.id){
+      let dw=JSON.parse(ls.getItem('rb2DelWids')||'[]');
+      if(!dw.includes(rm.id)){dw.push(rm.id);ls.setItem('rb2DelWids',JSON.stringify(dw));}
+    }
+    addActLog(`🗑️ [${cp.name}] ลบชื่อคนงาน "${stripNum(rm.n)}"`);
+    W.splice(i,1);saveW();
+  }
+}
+function showDeletedW(){
+  let W=getW(),H=getH(),box=$('delWBox');
+  let curIds=new Set(W.map(x=>x.id)),delMap=new Map();
+  H.forEach(r=>{if(!curIds.has(r.wid))delMap.set(r.wid,stripNum(r.wn));});
+  if(!delMap.size){box.innerHTML=`<p style="color:#666;text-align:center;margin:8px 0">ไม่มีรายชื่อคนงานที่ถูกลบไปครับ</p>`;return;}
+  let html=`<div class="detail-box" style="margin-bottom:10px"><b>♻️ เลือกรายชื่อที่ต้องการดึงกลับมา:</b>`;
+  delMap.forEach((name,id)=>{html+=`<div class="row"><span>${name}</span><button type="button" class="bg act-sm" onclick="restoreW(${id},'${name.replace(/'/g,"\\'")}')">➕ ดึงกลับ</button></div>`;});
+  box.innerHTML=html+`</div>`;
+}
+function restoreW(id,name){
+  let W=getW(),H=getH(),cp=getCurPlot();
+  if(W.some(x=>x.id==id))return;
+  let dw=JSON.parse(ls.getItem('rb2DelWids')||'[]').filter(x=>x!=id);
+  ls.setItem('rb2DelWids',JSON.stringify(dw));
+  let sumSav=H.filter(r=>r.wid==id).reduce((sum,r)=>sum+r.s,0);
+  W.push({id:id,n:stripNum(name),s:sumSav});
+  addActLog(`♻️ [${cp.name}] ดึงชื่อคนงาน "${stripNum(name)}" กลับมา (สะสม ${sumSav.toLocaleString()} บ.)`);
+  saveAllData();renderW();fillW();calc(0);$('delWBox').innerHTML="";
+  alert(`ดึง "${stripNum(name)}" กลับมาเรียบร้อยครับ!`);
+}
+function saveW(){
+  let W=getW(),H=getH(),cp=getCurPlot(),ed=JSON.parse(ls.getItem('rb2EditRids')||'[]'),changes=[];
+  let newW=W.map((x,i)=>{
+    let nn=stripNum($('wn'+i)?.value)||stripNum(x.n);
+    let ns=+($('ws'+i)?.value??x.s)||0;
+    if(stripNum(x.n)!==nn)changes.push(`เปลี่ยนชื่อ "${stripNum(x.n)}" ➔ "${nn}"`);
+    if((+x.s||0)!==ns)changes.push(`แก้ยอดสะสมของ ${nn} (${(+x.s||0).toLocaleString()} ➔ ${ns.toLocaleString()} บ.)`);
+    if(!ed.includes('w_'+x.id))ed.push('w_'+x.id);
+    return{id:x.id,n:nn,s:ns};
+  });
+  setW(newW);
+  H.forEach(r=>{let w=newW.find(x=>x.id==r.wid);if(w)r.wn=w.n;});
+  ls.setItem('rb2EditRids',JSON.stringify(ed));
+  if(changes.length)addActLog(`💰 [${cp.name}] แก้ไขข้อมูลคนงาน: ${changes.join(', ')}`);
+  saveAllData();fillW();calc(0);alert("บันทึกข้อมูลคนงานเรียบร้อย!");
+}
+async function toggleAdminPanel(){
+  let p=$('adminPanel');
+  if(!p.classList.contains('hide'))return closeAdminPanel();
+  let pwd=prompt("🔐 ใส่รหัสผ่านผู้ดูแลระบบ:");
+  if(pwd===null)return;
+  let h=await hashPin(pwd);
+  if(h===ADMIN_HASH||h===DEF_ADM_HASH){
+    p.classList.remove('hide');renderActLogs();renderDeviceList();renderPlotUI();
+  }else alert("❌ รหัสผ่านผู้ดูแลระบบไม่ถูกต้อง!");
+}
+function closeAdminPanel(){$('adminPanel')?.classList.add('hide');}
+function forceUpdateAll(){
+  let newVer='v_'+Date.now();
+  APP_VER=newVer;ls.setItem('rb2AppVer',newVer);
+  addActLog(`🚀 แอดมินสั่งอัปเดตเวอร์ชันใหม่ (${newVer})`);
+  saveAllData();
+  alert("📢 สั่งอัปเดตทุกเครื่องเรียบร้อย!\nเครื่องที่เปิดอยู่จะรีเฟรชอัตโนมัติใน 3 วินาทีครับ");
+}
+function markPlotEdited(id){
+  let ep=JSON.parse(ls.getItem('rb2EditPids')||'[]');
+  if(!ep.includes(id)){ep.push(id);ls.setItem('rb2EditPids',JSON.stringify(ep));}
+}
+function renameCurPlot(){
+  let cp=getCurPlot(),nm=String($('renamePlotInp')?.value||"").trim();
+  if(!nm)return alert("กรุณาใส่ชื่อแปลงครับ");
+  if(cp.name===nm)return;
+  let old=cp.name;cp.name=nm;markPlotEdited(cp.id);
+  addActLog(`🌳 แอดมินเปลี่ยนชื่อแปลง "${old}" ➔ "${nm}"`);
+  saveAllData();renderPlotUI();alert("เปลี่ยนชื่อแปลงเรียบร้อยครับ");
+}
+function addNewPlot(){
+  let n=PLOTS.length+1;
+  while(PLOTS.some(p=>p.name===`แปลงที่ ${n}`))n++;
+  let nm=`แปลงที่ ${n}`;
+  let id='plot_'+Date.now();
+  PLOTS.push({id,name:nm,hidden:false,W:[{id:Date.now()+1,n:"คนงาน 1",s:0}],H:[]});
+  let np=JSON.parse(ls.getItem('rb2NewPids')||'[]');
+  np.push(id);ls.setItem('rb2NewPids',JSON.stringify(np));
+  addActLog(`➕ แอดมินเพิ่มแปลงใหม่ "${nm}"`);
+  switchPlot(id);saveAllData();
+  alert(`เพิ่ม "${nm}" เรียบร้อยครับ`);
+}
+
+function hideCurPlot(){
+  let act=getActivePlots();
+  if(act.length<=1)return alert("⚠️ ต้องเหลือแปลงที่แสดงอยู่อย่างน้อย 1 แปลงครับ");
+  let cp=getCurPlot();
+  if(!confirm(`👁️‍🗨️ ซ่อน "${cp.name}" จากแถบเลือกแปลง?\n(ข้อมูลทั้งหมดยังอยู่ครบ และกดแสดงคืนได้ตลอด)`))return;
+  cp.hidden=true;markPlotEdited(cp.id);
+  addActLog(`👁️‍🗨️ แอดมินซ่อนแปลง "${cp.name}"`);
+  switchPlot(getActivePlots().at(0).id);saveAllData();
+}
+function unhidePlot(id){
+  let p=PLOTS.find(x=>x.id===id);if(!p)return;
+  p.hidden=false;markPlotEdited(id);
+  addActLog(`👁️ แอดมินแสดงแปลง "${p.name}" กลับมา`);
+  saveAllData();renderPlotUI();
 }
 function renderHiddenPlots(){
   let box=$('hiddenPlotsBox');if(!box)return;
   let hid=PLOTS.filter(p=>p.hidden);
   if(!hid.length){box.innerHTML="";return;}
-  box.innerHTML=`<div style="margin-top:8px;padding:8px;background:#fff8e1;border:1px solid #ffb300;border-radius:6px"><div style="font-size:13px;font-weight:bold;color:#e65100;margin-bottom:6px">👁️‍🗨️ แปลงที่ซ่อนไว้ (${hid.length}):</div>`+hid.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px dashed #ffe082"><span style="font-size:14px">${p.name}</span><button type="button" class="bg" style="width:auto;margin:0;padding:4px 10px;font-size:12px" onclick="unhidePlot('${p.id}')">👁️ แสดงแปลง</button></div>`).join('')+`</div>`;
+  box.innerHTML=`<div style="font-size:13px;color:#546e7a;margin-bottom:4px">แปลงที่ซ่อนอยู่:</div>`+hid.map(p=>`<div class="row" style="padding:4px 0"><span>${p.name}</span><button type="button" class="bg act-sm" onclick="unhidePlot('${p.id}')">👁️ แสดงคืน</button></div>`).join('');
 }
-function switchPlot(pid){if(editIdx>=0)cancelEdit();ls.setItem('rb2CurPlotId',curPlotId=pid);renderPlotSelector();refreshCurrentView();}
-function refreshCurrentView(){
-  init();
-  if(curTab==2){$('delWBox').innerHTML="";renderWList();}
-  if(curTab==3){fillYears();renderYear();}
-  if(curTab==4){fillPersonDropdown();fillYears();renderPerson();}
-  if(curTab==5){fillYears();renderDaily();}
-  if(curTab==6)initSlipPage();
+function deleteCurPlot(){
+  if(PLOTS.length<=1)return alert("⚠️ ไม่สามารถลบแปลงสุดท้ายได้ครับ");
+  let cp=getCurPlot();
+  if(!confirm(`⚠️ ลบ "${cp.name}" ถาวร?\n(ประวัติและคนงานในแปลงนี้จะหายทั้งหมด!)`))return;
+  if(!confirm(`🚨 ยืนยันครั้งสุดท้าย: ลบ "${cp.name}" จริงๆ ใช่ไหม?`))return;
+  let dp=JSON.parse(ls.getItem('rb2DelPids')||'[]');
+  if(!dp.includes(cp.id)){dp.push(cp.id);ls.setItem('rb2DelPids',JSON.stringify(dp));}
+  addActLog(`🗑️ แอดมินลบแปลง "${cp.name}" ถาวร`);
+  PLOTS=PLOTS.filter(x=>x.id!==cp.id);
+  switchPlot(getActivePlots().at(0).id);saveAllData();
 }
-async function applyCloudData(d){
-  if(!d)return false;
-if(d.appTheme&&d.appTheme!==APP_THEME){applyTheme(d.appTheme);ls.setItem('rb2Theme',APP_THEME);}
-
-  if(d.appVer&&!isReloading){
-    if(!ls.getItem('rb2AppVer')){APP_VER=d.appVer;ls.setItem('rb2AppVer',APP_VER);}
-    else if(d.appVer!==APP_VER){pendingVer=d.appVer;checkPendingUpdate();if(pendingVer)return false;}
-  }
-  let needPushHash=false,changed=false;
-  if(d.appHash||d.appPin){
-    let ch=d.appHash?String(d.appHash).toLowerCase():await hashPin(d.appPin);
-    if(!d.appHash&&d.appPin)needPushHash=true;
-    if(ch&&ch!==APP_HASH){
-      APP_HASH=ch;ls.setItem('rb2AppHash',APP_HASH);
-      if(ls.getItem('rb2AuthHash'))lockApp();
-    }
-  }
-  if(d.adminHash||d.adminPin){
-    let cah=d.adminHash?String(d.adminHash).toLowerCase():await hashPin(d.adminPin);
-    if(!d.adminHash&&d.adminPin)needPushHash=true;
-    if(cah&&cah!==ADMIN_HASH){ADMIN_HASH=cah;ls.setItem('rb2AdmHash',ADMIN_HASH);}
-  }
-  if(d.devices&&typeof d.devices==='object'){
-    let dd=new Set(JSON.parse(ls.getItem('rb2DelDevs')||'[]'));
-    let mergedDev={...DEVICES,...d.devices};
-    dd.forEach(k=>delete mergedDev[k]);
-    let newDevStr=JSON.stringify(mergedDev);
-    if(newDevStr!==JSON.stringify(DEVICES)){
-      DEVICES=mergedDev;
-      if(DEVICES[DEV_ID]?.name)ls.setItem('rb2DevName',DEVICES[DEV_ID].name);
-      ls.setItem('rb2Devices',newDevStr);
-      if(document.activeElement?.id?.startsWith('dvinp_'))updateDeviceTimes();
-      else renderDeviceList();
-    }
-  }
-  if(Array.isArray(d.actLogs)&&ls.getItem('rb2ClearLogs')!=='1'){
-    let newLogStr=JSON.stringify(d.actLogs);
-    if(newLogStr!==JSON.stringify(ACT_LOGS)){ACT_LOGS=d.actLogs;ls.setItem('rb2ActLogs',newLogStr);renderActLogs();}
-  }
-  if(Array.isArray(d.plots)&&d.plots.length){
-    let nextPlots=normPlots(d.plots);
-    if(JSON.stringify(nextPlots)!==JSON.stringify(PLOTS)){
-      PLOTS=nextPlots;let act=getActivePlots();
-      if(!act.some(p=>p.id===curPlotId))curPlotId=act.at(0).id;
-      ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));changed=true;
-    }
-  }else if(d.W){
-    let nextPlots=normPlots([{id:'plot_1',name:'แปลงที่ 1',hidden:false,W:d.W,H:d.H||[]}]);
-    if(JSON.stringify(nextPlots)!==JSON.stringify(PLOTS)){PLOTS=nextPlots;curPlotId='plot_1';ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));changed=true;}
-    needPushHash=true;
-  }else if(PLOTS.length)needPushHash=true;
-  if(changed)refreshCurrentView();
-  return needPushHash;
+async function changeAppPin(){
+  let np=normPin($('newPinInp')?.value);
+  if(!/^\d{4,}$/.test(np))return alert("❌ กรุณาใส่รหัสผ่านเป็นตัวเลข 4 หลักขึ้นไปครับ");
+  APP_HASH=await hashPin(np);
+  ls.setItem('rb2AppHash',APP_HASH);ls.setItem('rb2AuthHash',APP_HASH);
+  $('newPinInp').value="";
+  if($('curPinDisplay'))$('curPinDisplay').innerText="เข้ารหัสปลอดภัยแล้ว 🔒";
+  addActLog(`🔑 แอดมินเปลี่ยนรหัสผ่านเข้าบัญชีใหม่`);
+  saveAllData();alert("✅ เปลี่ยนรหัสผ่านเข้าบัญชีเรียบร้อย (ซิงค์ทุกเครื่องแล้ว)");
 }
-function startCloudStream(){
-  if(fbStream)fbStream.close();
-  if(ls.getItem('rb2AuthHash')!==APP_HASH)return;
-  fbStream=new EventSource(FB_URL);
-  const onMsg=async e=>{
-    try{
-      let pkt=JSON.parse(e.data);
-      if(!pkt)return;
-      if(pkt.path&&pkt.path.startsWith('/devices')){
-        let dd=new Set(JSON.parse(ls.getItem('rb2DelDevs')||'[]'));
-        if(pkt.path==='/devices'){
-          DEVICES=pkt.data||{};
-        }else{
-          let devKey=pkt.path.replace('/devices/','');
-          if(pkt.data===null){
-            delete DEVICES[devKey];
-            if(devKey===DEV_ID){
-              ls.removeItem('rb2DevName');
-              ls.removeItem('rb2DevSynced');
-              DEV_ID='dev_'+Date.now()+'_'+Math.floor(Math.random()*1000);
-              ls.setItem('rb2DevId',DEV_ID);
-              ls.setItem('rb2Devices',JSON.stringify(DEVICES));
-              lockApp();
-              return;
-            }
-          }else if(devKey&&!dd.has(devKey)){
-            DEVICES[devKey]=pkt.data;
-          }
-        }
-        dd.forEach(k=>delete DEVICES[k]);
-        ls.setItem('rb2Devices',JSON.stringify(DEVICES));
-        if(document.activeElement?.id?.startsWith('dvinp_'))updateDeviceTimes();
-        else renderDeviceList();
-        return;
-      }
-      if(!pkt.data)return;
-      if(ls.getItem('rb2Dirty')==='1'||editIdx>=0||isSyncing||Date.now()-lastSaveTime<4000)return;
-      if(curTab==2&&document.activeElement?.tagName==='INPUT')return;
-      if(pkt.path!=='/')return;
-      let needPush=await applyCloudData(pkt.data);
-      let tm=new Date().toLocaleTimeString('th-TH');
-      $('syncStatus').innerText=`🟢 ซิงค์สดอัตโนมัติ (${tm})`;
-      $('syncStatus').style.background="#e8f5e9";$('syncStatus').style.color="#1b5e20";
-      if(needPush)await syncCloud(1);
-    }catch(err){}
-  };
-  fbStream.addEventListener('put',onMsg);
-  fbStream.addEventListener('patch',onMsg);
-  fbStream.onerror=()=>{};
+async function changeAdminPin(){
+  let np=normPin($('newAdminPinInp')?.value);
+  if(!/^\d{4,}$/.test(np))return alert("❌ กรุณาใส่รหัสผ่านแอดมินเป็นตัวเลข 4 หลักขึ้นไปครับ");
+  ADMIN_HASH=await hashPin(np);
+  ls.setItem('rb2AdmHash',ADMIN_HASH);
+  $('newAdminPinInp').value="";
+  if($('curAdminPinDisplay'))$('curAdminPinDisplay').innerText="เข้ารหัสปลอดภัยแล้ว 🔒";
+  addActLog(`🛡️ แอดมินเปลี่ยนรหัสผ่านแอดมินใหม่`);
+  saveAllData();alert("✅ เปลี่ยนรหัสผ่านแอดมินเรียบร้อย (ซิงค์ทุกเครื่องแล้ว)");
 }
-async function syncCloud(push){
-  if(isSyncing&&!push)return;
-  isSyncing=true;
-  let dirty=ls.getItem('rb2Dirty')==='1',mergedCnt=0;
+function clearPlotWorkers(){
+  let cp=getCurPlot();
+  if(!confirm(`⚠️ ล้างรายชื่อคนงานทั้งหมดใน "${cp.name}"?`))return;
+  cp.W=[{id:Date.now(),n:"คนงาน 1",s:0}];
+  addActLog(`🧹 [${cp.name}] ล้างรายชื่อคนงานทั้งหมด`);
+  saveAllData();renderW();fillW();calc(0);alert("ล้างรายชื่อเรียบร้อย!");
+}
+function clearPlotHistory(){
+  let cp=getCurPlot();
+  if(!confirm(`⚠️ ล้างประวัติการขายทั้งหมดใน "${cp.name}"?`))return;
+  cp.H=[];
+  addActLog(`🧹 [${cp.name}] ล้างประวัติการขายทั้งหมด`);
+  saveAllData();refreshAll();alert("ล้างประวัติการขายเรียบร้อย!");
+}
+function factoryResetPlot(){
+  let cp=getCurPlot();
+  if(!confirm(`⚠️ Factory Reset "${cp.name}"?`))return;
+  if(!confirm(`🚨 ยืนยันครั้งสุดท้าย: ล้างข้อมูลทั้งหมดใน "${cp.name}"?`))return;
+  cp.W=[{id:Date.now(),n:"คนงาน 1",s:0}];cp.H=[];
+  addActLog(`🚨 [${cp.name}] สั่ง Factory Reset ล้างข้อมูลทั้งหมด`);
+  saveAllData();refreshAll();alert("Factory Reset แปลงนี้เรียบร้อย!");
+}
+function doBackup(){
+  let data=JSON.stringify({plots:PLOTS,curPlotId});
+  $('bkBox').value=data;$('bkBox').select();
+  try{navigator.clipboard.writeText(data);alert("คัดลอกข้อมูลสำรอง (ทุกแปลง) เรียบร้อย!");}catch(e){alert("กรุณากดคัดลอกข้อความในช่องด้านล่าง");}
+}
+function doRestore(){
+  let txt=$('bkBox').value.trim();
+  if(!txt)return alert("กรุณาวางรหัสข้อมูลสำรองก่อน");
   try{
-    if(push||dirty){
-      lastSaveTime=Date.now();
-      $('syncStatus').innerText="🔄 กำลังซิงค์ข้อมูลขึ้นออนไลน์...";
-      let pre=await fetch(FB_URL);
-      if(pre.ok){
-        let oldD=await pre.json();
-        if(oldD?.appVer&&!isReloading&&oldD.appVer!==APP_VER)pendingVer=oldD.appVer;
-        if(oldD?.devices){
-          let dd=new Set(JSON.parse(ls.getItem('rb2DelDevs')||'[]'));
-          let mergedDev={...oldD.devices,...DEVICES};
-          dd.forEach(k=>delete mergedDev[k]);
-          DEVICES=mergedDev;ls.removeItem('rb2DelDevs');
-        }
-        if(Array.isArray(oldD?.actLogs)&&ls.getItem('rb2ClearLogs')!=='1'){
-          let seen=new Set(ACT_LOGS.map(x=>x.t+x.m));
-          oldD.actLogs.forEach(x=>{if(!seen.has(x.t+x.m))ACT_LOGS.push(x);});
-          if(ACT_LOGS.length>100)ACT_LOGS.length=100;
-          ls.setItem('rb2ActLogs',JSON.stringify(ACT_LOGS));
-        }
-        if(dirty&&Array.isArray(oldD?.plots)&&oldD.plots.length){
-          mergedCnt=mergeCloudPlots(oldD.plots);
-        }
-      }
-      let curP=getCurPlot();
-      if(ls.getItem('rb2DevName')){
-        DEVICES[DEV_ID]={name:ls.getItem('rb2DevName'),type:getDeviceType(),last:Date.now()};
-        ls.setItem('rb2Devices',JSON.stringify(DEVICES));
-      }
-      let res=await fetch(FB_URL,{
-        method:'PUT',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({appVer:pendingVer||APP_VER,appTheme:APP_THEME,appHash:APP_HASH,adminHash:ADMIN_HASH,actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:curP.W,H:curP.H})
-      });
-      if(!res.ok)throw 0;
-      lastSaveTime=Date.now();ls.removeItem('rb2Dirty');ls.removeItem('rb2ClearLogs');
-      if(mergedCnt>0)refreshCurrentView();
-    }else{
-      let res=await fetch(FB_URL);
-      if(!res.ok)throw 0;
-      let d=await res.json();
-      if(await applyCloudData(d))await syncCloud(1);
-    }
-    let tm=new Date().toLocaleTimeString('th-TH');
-    let msg=mergedCnt>0?`ผสานข้อมูลค้างส่ง ${mergedCnt} รายการแล้ว`:(push?'ซิงค์ข้อมูลออนไลน์แล้ว':'ออนไลน์พร้อมใช้งาน');
-    $('syncStatus').innerText=`🟢 ${msg} (${tm})`;
-    $('syncStatus').style.background="#e8f5e9";$('syncStatus').style.color="#1b5e20";
-    if(!fbStream||fbStream.readyState===2)startCloudStream();
-  }catch(e){
-    if(push)ls.setItem('rb2Dirty','1');
-    $('syncStatus').innerText="🔴 ไม่มีเน็ต (บันทึกในเครื่องแล้ว รอซิงค์)";
-    $('syncStatus').style.background="#ffebee";$('syncStatus').style.color="#c62828";
-  }finally{
-    isSyncing=false;checkPendingUpdate();
-  }
-}
-window.addEventListener('online',()=>{
-  if(ls.getItem('rb2AuthHash')===APP_HASH){syncCloud(ls.getItem('rb2Dirty')==='1'?1:0);pingDeviceOnline();startCloudStream();}
-});
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(fbStream){fbStream.close();fbStream=null;}}
-  else if(ls.getItem('rb2AuthHash')===APP_HASH){
-    if(editIdx<0)$('dt').value=getThaiToday();
-    syncCloud(ls.getItem('rb2Dirty')==='1'?1:0);pingDeviceOnline();startCloudStream();
-  }
-});
-setInterval(()=>{
-  if(ls.getItem('rb2AuthHash')===APP_HASH){
-    if(ls.getItem('rb2Dirty')==='1')syncCloud(1);
-    checkPendingUpdate();
-  }
-},5000);
-setInterval(()=>{
-  if(ls.getItem('rb2AuthHash')===APP_HASH&&!$('adminPanel')?.classList.contains('hide'))updateDeviceTimes();
-},1000);
-setInterval(()=>{
-  if(!document.hidden&&ls.getItem('rb2AuthHash')===APP_HASH)pingDeviceOnline();
-},30000);
-function markEditPid(id){let a=JSON.parse(ls.getItem('rb2EditPids')||'[]');if(!a.includes(id)){a.push(id);ls.setItem('rb2EditPids',JSON.stringify(a));}}
-function markEditRid(id){let a=JSON.parse(ls.getItem('rb2EditRids')||'[]');if(!a.includes(id)){a.push(id);ls.setItem('rb2EditRids',JSON.stringify(a));}}
-function markDelRid(id){let a=JSON.parse(ls.getItem('rb2DelRids')||'[]');if(!a.includes(id)){a.push(id);ls.setItem('rb2DelRids',JSON.stringify(a));}}
-function saveAllData(){lastSaveTime=Date.now();ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));ls.setItem('rb2CurPlotId',curPlotId);ls.setItem('rb2Dirty','1');syncCloud(1);}
-const fmt2=n=>Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
-function fmtThaiDate(str,short){let[y,m,d]=str.split('-');if(!d)return str;let be=Number(y)+543;return`${Number(d)} ${short?M[m-1]:MF[m-1]} ${short?String(be).slice(-2):be}`;}
-function init(){
-  renderPlotSelector();let W=getW();
-  if(!W.length){setW([{id:Date.now(),n:"คนงาน 1",s:0}]);W=getW();}
-  let v=$('wSel').value||0;
-  $('wSel').innerHTML=W.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');
-  $('wSel').value=W[v]?v:0;
-  let curMo=$('dMoSel').value;
-  $('dMoSel').innerHTML=`<option value="all">ทุกเดือน</option>`+MF.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
-  let nowMo=new Date(Date.now()+7*3600000).getMonth();
-  $('dMoSel').value=curMo!==""?curMo:nowMo;calc(0);
-}
-
-document.addEventListener('keydown', e => {
-  if (e.target.type === 'number' && ['-', '+', 'e', 'E'].includes(e.key)) {
-    e.preventDefault();
-  }
-});
-
-document.addEventListener('input', e => {
-  if (e.target.type === 'number') {
-    let val = String(e.target.value);
-    if (val.includes('-') || val.includes('+')) {
-      e.target.value = val.replace(/[-+]/g, '');
-    }
-  }
-  if (['pinInp', 'newPinInp', 'newAdminPinInp'].includes(e.target.id)) {
-    e.target.value = normPin(e.target.value).replace(/\D/g, '');
-  }
-});
-
-function fillPersonDropdown(){
-  let W=getW(),H=getH(),cur=$('wHistSel').value;
-  let opts=W.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
-  if($('chkShowDel')?.checked){
-    let ids=new Set(W.map(x=>x.id)),dm=new Map();
-    H.forEach(x=>{if(!ids.has(x.wid))dm.set(x.wid,x.wn||"คนงานเก่า");});
-    dm.forEach((n,id)=>opts+=`<option value="${id}">${n} (ลบแล้ว)</option>`);
-  }
-  $('wHistSel').innerHTML=opts;
-  if(cur&&[...$('wHistSel').options].some(o=>o.value===cur))$('wHistSel').value=cur;
+    let d=JSON.parse(txt);
+    if(Array.isArray(d.plots)&&d.plots.length){
+      PLOTS=normPlots(d.plots);curPlotId=d.curPlotId||PLOTS[0].id;
+    }else if(Array.isArray(d.W)&&Array.isArray(d.H)){
+      let cp=getCurPlot();cp.W=d.W;cp.H=d.H;
+    }else return alert("รูปแบบข้อมูลไม่ถูกต้อง");
+    addActLog(`📥 กู้คืนข้อมูลจากรหัสสำรอง`);
+    saveAllData();renderPlotUI();refreshAll();alert("กู้คืนข้อมูลสำเร็จ!");
+  }catch(e){alert("รหัสข้อมูลไม่ถูกต้อง หรือไม่ครบถ้วน");}
 }
 function fillYears(){
-  let yrs=[...new Set(getH().map(x=>new Date(x.d).getFullYear()).filter(y=>!isNaN(y)))].sort((a,b)=>b-a);
-  if(!yrs.length)yrs=[new Date().getFullYear()];
-  let opts=yrs.map(y=>`<option value="${y}">พ.ศ. ${y+543}</option>`).join('')+`<option value="all">รวมทุกปี</option>`;
-  [$('yrSel'),$('pYrSel'),$('dYrSel')].forEach(el=>{let c=el.value;el.innerHTML=opts;if(c)el.value=c;});
-}
-function getBaseSav(i){let W=getW(),H=getH(),b=+W[i].s||0;return(editIdx>=0&&H[editIdx]?.wid===W[i].id)?Math.max(0,b-H[editIdx].s):b;}
-let DED_ITEMS=[];
-
-function renderDedList(){
-  let box=$('dedList');
-  if(!box)return;
-  box.innerHTML=DED_ITEMS.map((item,idx)=>{
-    let isCustom=item.type==='custom';
-    return`<div style="border:1px solid #ef9a9a;background:#fff5f5;padding:8px;border-radius:8px;margin-bottom:6px">
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px 38px;gap:5px;align-items:center">
-        <select style="font-size:15px;padding:8px" onchange="updDedType(${idx},this.value)">
-          <option value="หักค่าปุ๋ย" ${item.type==='หักค่าปุ๋ย'?'selected':''}>หักค่าปุ๋ย</option>
-          <option value="หักค่าน้ำกรด" ${item.type==='หักค่าน้ำกรด'?'selected':''}>หักค่าน้ำกรด</option>
-          <option value="เบิกเงิน" ${item.type==='เบิกเงิน'?'selected':''}>เบิกเงิน</option>
-          <option value="custom" ${isCustom?'selected':''}>✏️ พิมพ์ระบุเอง...</option>
-        </select>
-        <input type="number" inputmode="decimal" class="yel" style="font-size:16px;padding:8px" value="${item.amt||''}" placeholder="บาท" oninput="updDedAmt(${idx},this.value)">
-        <button type="button" class="br" style="margin:0;padding:8px 0;font-size:14px" onclick="delDedRow(${idx})">✕</button>
-      </div>
-      ${isCustom?`<input type="text" id="dedCust_${idx}" style="margin-top:6px;font-size:15px;padding:8px;background:#fff;border-color:#e53935;color:#b71c1c" value="${item.custom||''}" placeholder="พิมพ์ชื่อรายการ เช่น เบิกล่วงหน้า" oninput="updDedCust(${idx},this.value)">`:''}
-    </div>`;
-  }).join('');
-}
-
-function addDedRow(type='หักค่าปุ๋ย',amt='',custom=''){
-  DED_ITEMS.push({type,amt,custom});
-  renderDedList();
-  if(type==='custom'){
-    setTimeout(()=>$(`dedCust_${DED_ITEMS.length-1}`)?.focus(),50);
-  }
-  calc(1);
-}
-
-function delDedRow(idx){
-  DED_ITEMS.splice(idx,1);
-  renderDedList();
-  calc(1);
-}
-
-function updDedType(idx,val){
-  DED_ITEMS[idx].type=val;
-  renderDedList();
-  if(val==='custom'){
-    setTimeout(()=>$(`dedCust_${idx}`)?.focus(),50);
-  }
-  calc(1);
-}
-
-function updDedCust(idx,val){
-  DED_ITEMS[idx].custom=val;
-}
-
-function updDedAmt(idx,val){
-  DED_ITEMS[idx].amt=Math.max(0,+val||0);
-  calc(1);
-}
-
-function calc(man){
-  let i=+$('wSel').value||0;
-  let tot=Math.round((+$('wt').value||0)*(+$('prc').value||0)*100)/100;
-  let inc=Math.round(tot*(+$('wp').value||0))/100;
-  let autoSav=Math.round(inc*(+$('sp').value||0))/100;
-  $('mSav').placeholder=autoSav;
-  if(!man)$('mSav').value="";
-  let raw=$('mSav').value.trim();
-  let sav=raw===""?autoSav:(+raw||0);
-  let ded=DED_ITEMS.reduce((sum,x)=>sum+(Math.max(0,+x.amt||0)),0);
-  let base=getBaseSav(i);
-  let net=Math.round((inc-sav-ded)*100)/100;
-  let newS=Math.round((base+sav)*100)/100;
-  S={tot,inc,sav,ded,net,newS};
-  $('vTot').innerText=tot.toLocaleString()+" บ.";$('vInc').innerText=inc.toLocaleString()+" บ.";
-  $('vNet').innerText=net.toLocaleString()+" บ.";$('vOld').innerText=base.toLocaleString();
-  $('vNew').innerText=newS.toLocaleString()+" บ.";
-}
-function save(){
-  if(!+$('wt').value||!+$('prc').value)return showIosAlert("กรุณาใส่ราคาและน้ำหนัก");
-  let W=getW(),H=getH(),i=+$('wSel').value,pName=getCurPlot().name;
-
-  let cleanDeds=DED_ITEMS.filter(x=>(+x.amt||0)>0).map(x=>({
-    type:x.type,
-    label:x.type==='custom'?(x.custom.trim()||'หักอื่นๆ'):x.type,
-    amt:Math.max(0,+x.amt||0)
-  }));
-  let dAmt=cleanDeds.reduce((s,x)=>s+x.amt,0);
-  let noteTxt=cleanDeds.map(x=>`${x.label}: ${x.amt.toLocaleString()} บ.`).join(' | ');
-
-  let rid=editIdx>=0?(H[editIdx].rid||('rec_'+Date.now())):('rec_'+Date.now()+'_'+Math.floor(Math.random()*1000));
-  let rec={
-    rid,wid:W[i].id,wn:W[i].n,d:$('dt').value,pr:+$('prc').value,w:+$('wt').value,
-    t:S.tot,i:S.inc,s:S.sav,p:S.net,
-    dedList:cleanDeds,dedAmt:dAmt,nt:noteTxt
-  };
-  if(editIdx>=0){
-    let old=H[editIdx],oldW=W.find(w=>w.id===old.wid),rt=editFromTab||4,rd=$('dt').value;
-    let diffs=[];
-    if(old.d!==rec.d)diffs.push(`วันที่ ${fmtThaiDate(old.d,true)} -> ${fmtThaiDate(rec.d,true)}`);
-    if(old.wn!==rec.wn)diffs.push(`คนงาน ${old.wn} -> ${rec.wn}`);
-    if(+old.w!==+rec.w)diffs.push(`นน. ${(+old.w).toLocaleString()} -> ${rec.w.toLocaleString()} กก.`);
-    if(+old.pr!==+rec.pr)diffs.push(`ราคา ${old.pr} -> ${rec.pr} บ.`);
-    if(+old.s!==+rec.s)diffs.push(`สะสม ${(+old.s).toLocaleString()} -> ${rec.s.toLocaleString()} บาท`);
-    if((+old.dedAmt||0)!==dAmt)diffs.push(`หักอื่นๆ ${(+old.dedAmt||0).toLocaleString()} -> ${dAmt.toLocaleString()} บาท`);
-    if(+old.p!==+rec.p)diffs.push(`สุทธิ ${(+old.p).toLocaleString()} -> ${rec.p.toLocaleString()} บาท`);
-    let diffTxt=diffs.length?` (${diffs.join(', ')})`:"";
-
-    if(oldW&&oldW.id!==W[i].id){oldW.s=Math.max(0,(+oldW.s||0)-old.s);markEditRid('w_'+oldW.id);}
-    W[i].s=S.newS;H[editIdx]=rec;markEditRid(rid);markEditRid('w_'+W[i].id);
-    addActLog(`✏️ [${pName}] แก้ไขยอด ${fmtThaiDate(rec.d,true)} ของ ${rec.wn}${diffTxt}`);
-    saveAllData();
-    showIosAlert(`บันทึกการแก้ไขของ ${rec.wn} แล้ว!`,()=>{cancelEdit();tab(rt);if(rt===5)showDayDetail(rd);});
-    return;
-  }
-  W[i].s=S.newS;H.push(rec);
-  let logExtra=noteTxt?`, ${noteTxt}`:"";
-  addActLog(`📝 [${pName}] จดขายยาง ${fmtThaiDate(rec.d,true)} ของ ${rec.wn} (นน. ${rec.w.toLocaleString()} กก., ราคา ${rec.pr} บ., สะสม ${rec.s.toLocaleString()} บ.${logExtra}, สุทธิ ${rec.p.toLocaleString()} บาท)`);
-  saveAllData();
-  showIosAlert(`บันทึกของ ${rec.wn} แล้ว!`,()=>{
-    $('wt').value="";$('mSav').value="";
-    DED_ITEMS=[];renderDedList();
-    calc(0);
+  let H=getH(),ys=new Set([new Date().getFullYear()]);
+  H.forEach(r=>ys.add(+r.d.slice(0,4)));
+  let opt=[...ys].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y+543}</option>`).join('');
+  ['yrSel','pYrSel','dYrSel'].forEach(id=>{
+    let cur=$(id).value;$(id).innerHTML=opt;
+    if(cur&&ys.has(+cur))$(id).value=cur;
   });
-}
-
-function editLog(idx,fromTab){
-  let W=getW(),item=getH()[idx];if(!item)return;
-  let wIdx=W.findIndex(w=>w.id===item.wid);
-  if(wIdx<0)return alert("คนงานนี้ถูกลบไปแล้ว กรุณากด 'ดึงคนงานเก่า' ก่อน");
-  editIdx=idx;editFromTab=fromTab||4;$('wSel').value=wIdx;$('dt').value=item.d;$('prc').value=item.pr;$('wt').value=item.w;
-  $('wp').value=item.t?Math.round((item.i/item.t)*1000)/10:40;$('sp').value=item.i?Math.round((item.s/item.i)*1000)/10:10;
-  let autoS=Math.round(item.i*(+$('sp').value||10))/100;
-  $('mSav').value=(+item.s!==autoS)?item.s:"";
-
-  if(Array.isArray(item.dedList)&&item.dedList.length){
-    DED_ITEMS=item.dedList.map(x=>({type:x.type||'custom',amt:x.amt,custom:x.type==='custom'?x.label:''}));
-  }else if(+item.dedAmt>0){
-    DED_ITEMS=[{type:item.dedType||'custom',amt:item.dedAmt,custom:item.dedLabel||''}];
-  }else{
-    DED_ITEMS=[];
-  }
-  renderDedList();
-
-  $('p1Title').innerText="✏️ แก้ไขรายการขายเก่า";
-  $('editBanner').classList.remove('hide');$('btnCancelEdit').classList.remove('hide');
-  $('btnSave').innerText="💾 บันทึกการแก้ไขรายการนี้";$('btnSave').className="bo";calc(1);tab(1);
-}
-
-function cancelEdit(){
-  let wasEdit=editIdx>=0,rt=editFromTab||4,rd=$('dt').value;
-  editIdx=-1;$('wt').value="";$('mSav').value="";
-  DED_ITEMS=[];renderDedList();
-  $('dt').value=getThaiToday();$('p1Title').innerText="🌳 จดขายขี้ยางก้อน";
-  $('editBanner').classList.add('hide');$('btnCancelEdit').classList.add('hide');
-  $('btnSave').innerText="💾 บันทึกยอดเงินนี้";$('btnSave').className="bg";calc(0);
-  if(wasEdit){tab(rt);if(rt===5&&rd)showDayDetail(rd);}
-}
-
-function tab(n){
-  curTab=n;if(ls.getItem('rb2Dirty')!=='1')syncCloud(0);
-  [$('p1'),$('p2'),$('p3'),$('p4'),$('p5'),$('p6')].forEach((e,i)=>e.classList.toggle('hide',i+1!=n));
-  [$('m1'),$('m2'),$('m3'),$('m4'),$('m5'),$('m6')].forEach((e,i)=>e.classList.toggle('act',i+1==n));
-  if(n==2){$('delWBox').innerHTML="";renderWList();renderPlotSelector();if(!$('adminPanel').classList.contains('hide'))refreshActLogs();else renderActLogs();}
-  if(n==3){fillYears();renderYear();}
-  if(n==4){fillPersonDropdown();fillYears();renderPerson();}
-  if(n==5){fillYears();renderDaily();}
-  if(n==6)initSlipPage();
-}
-function renderWList(){
-  $('wList').innerHTML=getW().map((x,i)=>`<div class="w-card"><div class="w-top"><input id="en${i}" value="${x.n}" placeholder="ชื่อคนงาน"><button type="button" class="br" style="margin:0;padding:8px" onclick="delW(${i})">🗑️ ลบ</button></div><label style="font-size:15px;margin:2px 0">ยอดสะสมคงเหลือ (บาท)</label><input type="number" step="0.01" id="es${i}" class="yel" value="${Math.round((+x.s||0)*100)/100}"></div>`).join('');
-}
-function syncWInputs(){getW().forEach((x,i)=>{let a=$('en'+i),b=$('es'+i);if(a)x.n=stripNum(a.value)||a.value;if(b)x.s=+b.value||0;});}
-function addW(){syncWInputs();let W=getW(),c=W.length+1,nm=`คนงานใหม่ ${c}`;while(W.some(x=>x.n.toLowerCase()===nm.toLowerCase()))nm=`คนงานใหม่ ${++c}`;W.push({id:Date.now(),n:nm,s:0});renderWList();}
-function delW(i){
-  let W=getW();if(W.length<=1)return alert("ต้องมีคนงานอย่างน้อย 1 คน");
-  if(confirm(`ยืนยันการลบ "${W[i].n}"?`)){
-    let dw=JSON.parse(ls.getItem('rb2DelWids')||'[]');if(!dw.includes(W[i].id))dw.push(W[i].id);ls.setItem('rb2DelWids',JSON.stringify(dw));
-    addActLog(`🗑️ [${getCurPlot().name}] ลบ "${W[i].n}"`);syncWInputs();W.splice(i,1);renderWList();
-  }
-}
-function showDeletedW(){
-  let W=getW(),ids=new Set(W.map(x=>x.id)),dm=new Map();
-  getH().forEach(x=>{if(!ids.has(x.wid)){if(!dm.has(x.wid))dm.set(x.wid,{id:x.wid,n:x.wn||"คนงานเก่า",s:0});dm.get(x.wid).s+=x.s;}});
-  let list=[...dm.values()];
-  $('delWBox').innerHTML=list.length?`<div class="detail-box">`+list.map(d=>`<div class="row" style="border:0"><span><b>${d.n}</b> (สะสม ${d.s.toLocaleString()} บ.)</span><button type="button" class="bg" style="width:auto;margin:0;padding:6px 12px" onclick="restoreOldW(${d.id})">ดึงกลับ</button></div>`).join('')+`</div>`:`<p style="color:#666;text-align:center;margin:8px 0">ไม่มีคนงานที่ลบไปแล้ว</p>`;
-}
-function restoreOldW(wid){
-  syncWInputs();let W=getW(),nm="คนงานเก่า",sav=0;
-  getH().forEach(x=>{if(x.wid===wid){nm=x.wn||nm;sav+=x.s;}});
-  let cl=stripNum(nm)||nm;if(W.some(x=>x.n.toLowerCase()===cl.toLowerCase()))return alert(`มีชื่อ "${cl}" อยู่แล้วครับ`);
-  W.push({id:wid,n:cl,s:sav});addActLog(`♻️ [${getCurPlot().name}] ดึง "${cl}" กลับมา`);renderWList();showDeletedW();
-  alert(`ดึง "${cl}" กลับมาแล้ว! กด "บันทึกการแก้ไขทั้งหมด" เพื่อยืนยัน`);
-}
-function saveW(){
-  let W=getW(),H=getH(),seen=new Set(),ids=new Set(W.map(x=>x.id)),changes=[];
-  for(let i=0;i<W.length;i++){
-    let nm=stripNum($('en'+i)?.value||W[i].n),ns=+($('es'+i)?.value||0),os=+W[i].s||0;
-    if(!nm)return alert("กรุณากรอกชื่อให้ครบครับ");
-    let low=nm.toLowerCase();if(seen.has(low))return alert(`ชื่อ "${nm}" ซ้ำกันครับ`);
-    if(H.some(h=>!ids.has(h.wid)&&stripNum(h.wn).toLowerCase()===low))return alert(`ชื่อ "${nm}" ซ้ำประวัติเก่า!`);
-    if(W[i].n!==nm){changes.push(`ชื่อ ${W[i].n} -> ${nm}`);markEditRid('w_'+W[i].id);}
-    if(os!==ns){changes.push(`ยอดสะสม ${nm}: ${os.toLocaleString()} -> ${ns.toLocaleString()} บาท`);markEditRid('w_'+W[i].id);}
-    seen.add(low);
-  }
-  if(changes.length)addActLog(`💰 [${getCurPlot().name}] แก้ไข: `+changes.join(', '));
-  syncWInputs();saveAllData();init();renderWList();alert("บันทึกการแก้ไขแล้ว!");
 }
 function renderYear(){
-  let y=$('yrSel').value,tc=0,tw=0,tt=0,ts=0,td=0,tp=0;
-  let md=Array.from({length:12},()=>({dates:new Set(),w:0,t:0,s:0,d:0,p:0}));
-  getH().forEach(x=>{
-    let d=new Date(x.d);
-    if(y==='all'||d.getFullYear()==y){
-      let m=d.getMonth(),ded=+x.dedAmt||0;
-      if(!isNaN(m)){
-        md[m].dates.add(x.d);md[m].w+=x.w;md[m].t+=x.t;md[m].s+=x.s;md[m].d+=ded;md[m].p+=x.p;
-        tw+=x.w;tt+=x.t;ts+=x.s;td+=ded;tp+=x.p;
-      }
+  let H=getH(),y=+$('yrSel').value,tot=0,inc=0,sav=0,ded=0,midW=0,midO=0,net=0,ownNet=0,wt=0;
+  let mTot=Array(12).fill(0),mNet=Array(12).fill(0),mOwn=Array(12).fill(0),mWt=Array(12).fill(0);
+  H.forEach(r=>{
+    if(+r.d.slice(0,4)===y){
+      let m=+r.d.slice(5,7)-1;
+      let mw=+r.midW||0,mo=+r.midO||0,on=r.ownNet!==undefined?+r.ownNet:((+r.tot||0)-(+r.inc||0)-mo);
+      tot+=r.tot;inc+=r.inc;sav+=r.s;ded+=(+r.ded||0);midW+=mw;midO+=mo;net+=r.net;ownNet+=on;wt+=r.w;
+      mTot[m]+=r.tot;mNet[m]+=r.net;mOwn[m]+=on;mWt[m]+=r.w;
     }
   });
-  $('yrSum').innerHTML=`<div style="overflow-x:auto;width:100%"><table><tr><th>เดือน</th><th>ครั้ง</th><th>นน.(กก.)</th><th>ยอดขาย</th><th>หักสะสม</th><th>หักอื่นๆ</th><th>จ่ายคนงาน</th><th>คงเหลือ</th></tr>`+M.map((m,i)=>{let c=md[i].dates.size,r=md[i].t-md[i].s-md[i].p;tc+=c;return`<tr><td style="text-align:center"><b>${m}</b></td><td style="text-align:center">${c||'-'}</td><td>${md[i].w?md[i].w.toLocaleString():'-'}</td><td>${md[i].t?md[i].t.toLocaleString():'-'}</td><td>${md[i].s?md[i].s.toLocaleString():'-'}</td><td style="color:#c62828">${md[i].d?md[i].d.toLocaleString():'-'}</td><td>${md[i].p?md[i].p.toLocaleString():'-'}</td><td><b>${md[i].t?r.toLocaleString():'-'}</b></td></tr>`;}).join('')+`<tr style="background:#fffde7;font-weight:bold"><td>รวม</td><td style="text-align:center">${tc}</td><td>${tw.toLocaleString()}</td><td>${tt.toLocaleString()}</td><td>${ts.toLocaleString()}</td><td style="color:#c62828">${td.toLocaleString()}</td><td>${tp.toLocaleString()}</td><td>${(tt-ts-tp).toLocaleString()}</td></tr></table></div>`;
+  let tb=`<div class="row"><span>น้ำหนักรวม:</span><b>${wt.toLocaleString()} กก.</b></div>
+  <div class="row"><span>ยอดขายรวม:</span><b>${tot.toLocaleString()} บ.</b></div>
+  <div class="row"><span>รายได้คนงาน:</span><b>${inc.toLocaleString()} บ.</b></div>
+  <div class="row"><span>หักสะสมรวม:</span><b>${sav.toLocaleString()} บ.</b></div>
+  <div class="row"><span>หักอื่นๆ รวม:</span><b>${ded.toLocaleString()} บ.</b></div>
+  <div class="row" style="color:#6a1b9a"><span>หักคนกลาง (คนงาน / เจ้าของ):</span><b>${midW.toLocaleString()} / ${midO.toLocaleString()} บ.</b></div>
+  <div class="row"><span>จ่ายคนงานสุทธิ:</span><span class="big">${net.toLocaleString()} บ.</span></div>
+  <div class="row"><span>เจ้าของสวนคงเหลือสุทธิ:</span><b style="color:#1b5e20;font-size:18px">${ownNet.toLocaleString()} บ.</b></div>
+  <table><tr><th>เดือน</th><th>กก.</th><th>ขายรวม</th><th>จ่ายคนงาน</th><th>เหลือเจ้าของ</th></tr>`;
+  for(let i=0;i<12;i++)tb+=`<tr class="click-row" onclick="goDailyMonth(${y},${i})"><td style="text-align:center;color:#0d47a1;text-decoration:underline">${M[i]}</td><td>${mWt[i].toLocaleString()}</td><td>${mTot[i].toLocaleString()}</td><td>${mNet[i].toLocaleString()}</td><td>${mOwn[i].toLocaleString()}</td></tr>`;
+  $('yrSum').innerHTML=tb+"</table><p style='font-size:12px;color:#666;margin-top:6px'>* แตะที่ชื่อเดือนเพื่อดูรายละเอียดรายวัน</p>";
 }
-
-let showPersonLogs=false;
-function togglePersonLogs(){
-  showPersonLogs=!showPersonLogs;
-  $('pLogBox')?.classList.toggle('hide',!showPersonLogs);
-  if($('btnToggleLogs'))$('btnToggleLogs').innerText=`${showPersonLogs?'🙈 ซ่อน':'👁️ แสดง'}ประวัติ (${$('btnToggleLogs').dataset.cnt||0} ครั้ง)`;
+function goDailyMonth(y,m){
+  tab(5);$('dYrSel').value=y;$('dMoSel').value=m;renderDaily();
 }
-
+function fillPersonDropdown(){
+  let W=getW(),H=getH(),showDel=$('chkShowDel')?.checked,cur=$('wHistSel').value;
+  let list=W.map(x=>({id:x.id,n:stripNum(x.n)}));
+  if(showDel){
+    let ids=new Set(W.map(x=>x.id));
+    H.forEach(r=>{if(!ids.has(r.wid)){ids.add(r.wid);list.push({id:r.wid,n:stripNum(r.wn)+" (ลบแล้ว)"});}});
+  }
+  $('wHistSel').innerHTML=list.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
+  if(cur&&list.some(x=>x.id==cur))$('wHistSel').value=cur;
+}
 function renderPerson(){
-  let W=getW(),wid=+$('wHistSel').value,y=$('pYrSel').value,wObj=W.find(x=>x.id===wid),logs=[];
-  let md=Array.from({length:12},()=>({cnt:0,w:0,i:0,s:0,d:0,p:0})),tc=0,tw=0,ti=0,ts=0,td=0,tp=0;
-  getH().forEach((x,idx)=>{
-    let d=new Date(x.d);
-    if(x.wid===wid&&(y==='all'||d.getFullYear()==y)){
-      let m=d.getMonth(),ded=+x.dedAmt||0;
-      if(!isNaN(m)){
-        md[m].cnt++;md[m].w+=x.w;md[m].i+=x.i;md[m].s+=x.s;md[m].d+=ded;md[m].p+=x.p;
-        tc++;tw+=x.w;ti+=x.i;ts+=x.s;td+=ded;tp+=x.p;
-      }
-      logs.push({...x,ded,idx});
+  let W=getW(),H=getH(),wid=+$('wHistSel').value,y=+$('pYrSel').value;
+  let w=W.find(x=>x.id===wid),curSav=w?w.s:H.filter(r=>r.wid===wid).reduce((s,r)=>s+r.s,0);
+  let wt=0,inc=0,sav=0,ded=0,midW=0,net=0,rows="";
+  H.forEach((r,i)=>{
+    if(r.wid===wid&&+r.d.slice(0,4)===y){
+      let mw=+r.midW||0;
+      wt+=r.w;inc+=r.inc;sav+=r.s;ded+=(+r.ded||0);midW+=mw;net+=r.net;
+      let dedTag=(+r.ded||0)>0?`<br><span style="color:#c62828;font-size:11px">หัก: ${(Array.isArray(r.dedItems)&&r.dedItems.length)?r.dedItems.map(x=>`${x.d} ${x.a.toLocaleString()}`).join(', '):(+r.ded).toLocaleString()+' บ.'}</span>`:"";
+      let midTag=mw>0?`<br><span style="color:#6a1b9a;font-size:11px">คนกลาง: -${mw.toLocaleString()} บ. (${r.mwRate||0}/กก.)</span>`:"";
+      rows+=`<tr><td style="text-align:center">${r.d.slice(8,10)}/${r.d.slice(5,7)}${dedTag}${midTag}</td><td>${r.w.toLocaleString()}</td><td>${r.s.toLocaleString()}</td><td><b>${r.net.toLocaleString()}</b></td><td style="text-align:center"><button type="button" class="bo act-sm" onclick="startEdit(${i},4)">แก้</button> <button type="button" class="br act-sm" onclick="delRec(${i},4)">ลบ</button></td></tr>`;
     }
   });
-  let savText=wObj?`${(+wObj.s).toLocaleString()} บ.`:`<span style="color:#c62828">ลบรายชื่อแล้ว (สะสมรวม ${ts.toLocaleString()} บ.)</span>`;
-  $('personSum').innerHTML=`<div class="row" style="margin-top:8px"><span>สะสมคงเหลือ:</span><b style="color:#0d47a1">${savText}</b></div><table><tr><th>เดือน</th><th>ครั้ง</th><th>นน.(กก.)</th><th>รายได้</th><th>หักสะสม</th><th>หักอื่นๆ</th><th>รับสุทธิ</th></tr>`+M.map((m,i)=>`<tr><td style="text-align:center"><b>${m}</b></td><td style="text-align:center">${md[i].cnt||'-'}</td><td>${md[i].w?md[i].w.toLocaleString():'-'}</td><td>${md[i].i?md[i].i.toLocaleString():'-'}</td><td>${md[i].s?md[i].s.toLocaleString():'-'}</td><td style="color:#c62828">${md[i].d?md[i].d.toLocaleString():'-'}</td><td>${md[i].p?md[i].p.toLocaleString():'-'}</td></tr>`).join('')+`<tr style="background:#fffde7;font-weight:bold"><td>รวม</td><td style="text-align:center">${tc}</td><td>${tw.toLocaleString()}</td><td>${ti.toLocaleString()}</td><td>${ts.toLocaleString()}</td><td style="color:#c62828">${td.toLocaleString()}</td><td>${tp.toLocaleString()}</td></tr></table><button type="button" id="btnToggleLogs" data-cnt="${logs.length}" class="bb" style="margin-top:14px" onclick="togglePersonLogs()">${showPersonLogs?'🙈 ซ่อน':'👁️ แสดง'}ประวัติ (${logs.length} ครั้ง)</button><div id="pLogBox" class="${showPersonLogs?'':'hide'}" style="margin-top:8px">`+(logs.length?`<table><tr><th>วันที่</th><th>นน.</th><th>ราคา</th><th>สะสม</th><th>หักอื่นๆ</th><th>รับสุทธิ</th><th>จัดการ</th></tr>`+logs.slice().reverse().map(l=>`<tr><td style="text-align:center">${fmtThaiDate(l.d,true)}</td><td>${l.w.toLocaleString()}</td><td>${l.pr}</td><td>${l.s.toLocaleString()}</td><td style="color:#c62828">${l.ded?l.ded.toLocaleString():'-'}</td><td><b>${l.p.toLocaleString()}</b></td><td style="text-align:center;white-space:nowrap"><button type="button" class="act-sm bo" onclick="editLog(${l.idx},4)">แก้</button> <button type="button" class="act-sm br" onclick="delLog(${l.idx},4)">ลบ</button></td></tr>`).join('')+`</table>`:`<p style="color:#666;text-align:center">ไม่มีประวัติในปีที่เลือก</p>`)+`</div>`;
-}
-function delLog(idx,fromTab,dateStr){
-  let H=getH(),item=H[idx];
-  if(!item||!confirm(`ยืนยันการลบรายการ ${fmtThaiDate(item.d,true)}?`))return;
-  let wObj=getW().find(w=>w.id===item.wid);
-  if(wObj){wObj.s=Math.max(0,(+wObj.s||0)-item.s);markEditRid('w_'+wObj.id);}
-  if(item.rid)markDelRid(item.rid);
-
-  let delExtra = item.nt ? `, ${item.nt}` : ((+item.dedAmt > 0) ? `, หักอื่นๆ ${(+item.dedAmt).toLocaleString()} บ.` : "");
-  let delDetail = `(นน. ${(+item.w).toLocaleString()} กก., ราคา ${item.pr} บ., สะสม ${(+item.s).toLocaleString()} บ.${delExtra}, สุทธิ ${(+item.p).toLocaleString()} บาท)`;
-  addActLog(`🗑️ [${getCurPlot().name}] ลบรายการ ${fmtThaiDate(item.d,true)} ของ ${item.wn} ${delDetail}`);
-
-  H.splice(idx,1);saveAllData();calc(0);
-  if(fromTab===5){renderDaily();if(dateStr&&H.some(x=>x.d===dateStr))showDayDetail(dateStr);}
-  else renderPerson();
-  alert("ลบรายการเรียบร้อยแล้ว");
-}
-
-function saveSlipPdf(){
-  if(!$('slipPreview').querySelector('.slip-page'))return alert("กรุณาติ๊กเลือกอย่างน้อย 1 รายการครับ");
-  $('printFrame')?.remove();
-  let f=document.createElement('iframe');f.id='printFrame';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-  document.body.appendChild(f);
-  let doc=f.contentWindow.document,st=document.querySelector('style').innerHTML;
-  doc.open();
-  doc.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><style>${st}@page{size:A4 portrait;margin:0}@media print{html,body{width:210mm;margin:0!important;padding:0!important;background:#fff!important}.slip-page{width:210mm;height:274mm;padding:6mm;display:flex!important;align-items:center;justify-content:center;page-break-after:always;break-after:page;overflow:hidden;box-sizing:border-box}.slip-page:last-child{page-break-after:auto;break-after:auto}}</style></head><body>${$('slipPreview').innerHTML}</body></html>`);
-  doc.close();
-  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();},200);
+  $('personSum').innerHTML=`<div class="row"><span>สะสมคงเหลือปัจจุบัน:</span><b style="color:#0d47a1;font-size:20px">${curSav.toLocaleString()} บ.</b></div>
+  <div class="row"><span>น้ำหนักรวมปี ${y+543}:</span><b>${wt.toLocaleString()} กก.</b></div>
+  <div class="row"><span>รายได้รวม:</span><b>${inc.toLocaleString()} บ.</b></div>
+  <div class="row"><span>หักสะสมรวม:</span><b>${sav.toLocaleString()} บ.</b></div>
+  <div class="row"><span>หักอื่นๆ รวม:</span><b>${ded.toLocaleString()} บ.</b></div>
+  <div class="row" style="color:#6a1b9a"><span>หักคนกลาง (คนงาน) รวม:</span><b>${midW.toLocaleString()} บ.</b></div>
+  <div class="row"><span>รับสุทธิรวมปี ${y+543}:</span><span class="big">${net.toLocaleString()} บ.</span></div>
+  <table><tr><th>ว/ด</th><th>กก.</th><th>สะสม</th><th>รับสุทธิ</th><th>จัดการ</th></tr>${rows||'<tr><td colspan="5" style="text-align:center">ไม่มีข้อมูลในปีนี้</td></tr>'}</table>`;
 }
 function renderDaily(){
-  let y=$('dYrSel').value,m=$('dMoSel').value,dm=new Map(),tw=0,tt=0;$('dailyDetail').innerHTML="";
-  getH().forEach(x=>{
-    let d=new Date(x.d);
-    if(!isNaN(d)&&(y==='all'||d.getFullYear()==y)&&(m==='all'||d.getMonth()==m)){
-      if(!dm.has(x.d))dm.set(x.d,{d:x.d,wids:new Set(),w:0,t:0});
-      let r=dm.get(x.d);r.wids.add(x.wid);r.w+=x.w;r.t+=x.t;tw+=x.w;tt+=x.t;
+  let H=getH(),y=+$('dYrSel').value;
+  if(!$('dMoSel').innerHTML)$('dMoSel').innerHTML=MF.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+  let m=+$('dMoSel').value,days={},mTot=0,mNet=0,mOwn=0,mWt=0;
+  H.forEach(r=>{
+    if(+r.d.slice(0,4)===y&&+r.d.slice(5,7)-1===m){
+      if(!days[r.d])days[r.d]={wt:0,tot:0,net:0,own:0,cnt:0};
+      let mo=+r.midO||0,on=r.ownNet!==undefined?+r.ownNet:((+r.tot||0)-(+r.inc||0)-mo);
+      days[r.d].wt+=r.w;days[r.d].tot+=r.tot;days[r.d].net+=r.net;days[r.d].own+=on;days[r.d].cnt++;
+      mWt+=r.w;mTot+=r.tot;mNet+=r.net;mOwn+=on;
     }
   });
-  let days=[...dm.values()].sort((a,b)=>b.d.localeCompare(a.d));
-  $('dailySum').innerHTML=days.length?`<p style="font-size:14px;color:#555;margin:6px 0">* แตะที่วันที่เพื่อดูรายชื่อคนงานที่มาขาย</p><table><tr><th>วันที่ขาย</th><th>คนงาน</th><th>น้ำหนักรวม (กก.)</th><th>ยอดขายก่อนหัก</th></tr>`+days.map(r=>`<tr class="click-row" onclick="showDayDetail('${r.d}')"><td style="text-align:center;color:#1565c0;text-decoration:underline"><b>${fmtThaiDate(r.d,true)}</b></td><td style="text-align:center">${r.wids.size} คน</td><td>${r.w.toLocaleString()}</td><td><b>${r.t.toLocaleString()}</b></td></tr>`).join('')+`<tr style="background:#fffde7;font-weight:bold"><td colspan="2" style="text-align:center">รวม (${days.length} วัน)</td><td>${tw.toLocaleString()}</td><td>${tt.toLocaleString()}</td></tr></table>`:`<p style="color:#666;text-align:center;margin-top:15px">ไม่มีประวัติการขาย</p>`;
+  let dKeys=Object.keys(days).sort((a,b)=>b.localeCompare(a)),rows="";
+  dKeys.forEach(d=>{
+    let x=days[d];
+    rows+=`<tr class="click-row" onclick="showDayDetail('${d}')"><td style="text-align:center;color:#0d47a1;text-decoration:underline">${d.slice(8,10)}/${d.slice(5,7)} (${x.cnt})</td><td>${x.wt.toLocaleString()}</td><td>${x.tot.toLocaleString()}</td><td><b>${x.net.toLocaleString()}</b></td><td>${x.own.toLocaleString()}</td></tr>`;
+  });
+  $('dailySum').innerHTML=`<div class="row"><span>น้ำหนักรวมเดือนนี้:</span><b>${mWt.toLocaleString()} กก.</b></div>
+  <div class="row"><span>ยอดขายรวมเดือนนี้:</span><b>${mTot.toLocaleString()} บ.</b></div>
+  <div class="row"><span>จ่ายคนงานสุทธิ:</span><span class="big">${mNet.toLocaleString()} บ.</span></div>
+  <div class="row"><span>เจ้าของสวนคงเหลือสุทธิ:</span><b style="color:#1b5e20;font-size:18px">${mOwn.toLocaleString()} บ.</b></div>
+  <table><tr><th>วันที่</th><th>กก.</th><th>ขายรวม</th><th>จ่ายคนงาน</th><th>เหลือเจ้าของ</th></tr>${rows||'<tr><td colspan="5" style="text-align:center">ไม่มีรายการขายในเดือนนี้</td></tr>'}</table>`;
+  $('dailyDetail').innerHTML="";
 }
-function showDayDetail(dateStr){
-  let W=getW(),list=[];
-  getH().forEach((x,idx)=>{if(x.d===dateStr){let w=W.find(w=>w.id===x.wid);list.push({...x,idx,name:w?w.n:(stripNum(x.wn)||`คนงาน ${x.wid}`)});}});
-  $('dailyDetail').innerHTML=`<div class="detail-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="color:#33691e">รายละเอียด ${fmtThaiDate(dateStr,false)}</b><div style="display:flex;gap:4px"><button type="button" onclick="goToSlipDate('${dateStr}')" class="bb" style="width:auto;margin:0;padding:4px 10px;font-size:14px">🖨️ ดูสลิป</button><button type="button" onclick="$('dailyDetail').innerHTML=''" style="width:auto;margin:0;padding:4px 10px;background:#757575;font-size:14px">ปิด</button></div></div><table><tr><th>ชื่อ</th><th>นน.</th><th>ยอดขาย</th><th>สะสม</th><th>สุทธิ</th><th>จัดการ</th></tr>`+list.map(c=>`<tr><td style="text-align:left"><b>${c.name}</b></td><td>${c.w.toLocaleString()}</td><td>${c.t.toLocaleString()}</td><td>${c.s.toLocaleString()}</td><td><b>${c.p.toLocaleString()}</b></td><td style="text-align:center;white-space:nowrap"><button type="button" class="act-sm bo" onclick="editLog(${c.idx},5)">แก้</button> <button type="button" class="act-sm br" onclick="delLog(${c.idx},5,'${dateStr}')">ลบ</button></td></tr>`).join('')+`</table></div>`;
+function showDayDetail(d){
+  let H=getH(),rows="",totW=0,totNet=0,totOwn=0;
+  H.forEach((r,i)=>{
+    if(r.d===d){
+      let mw=+r.midW||0,mo=+r.midO||0,on=r.ownNet!==undefined?+r.ownNet:((+r.tot||0)-(+r.inc||0)-mo);
+      totW+=r.w;totNet+=r.net;totOwn+=on;
+      let dedTag=(+r.ded||0)>0?`<br><span style="color:#c62828;font-size:11px">หัก: ${(Array.isArray(r.dedItems)&&r.dedItems.length)?r.dedItems.map(x=>`${x.d} ${x.a.toLocaleString()}`).join(', '):(+r.ded).toLocaleString()+' บ.'}</span>`:"";
+      let midTag=(mw>0||mo>0)?`<br><span style="color:#6a1b9a;font-size:11px">คนกลาง: งาน -${mw.toLocaleString()} | สวน -${mo.toLocaleString()} บ.</span>`:"";
+      rows+=`<tr><td style="text-align:left">${stripNum(r.wn)}${dedTag}${midTag}</td><td>${r.w.toLocaleString()}</td><td>${r.s.toLocaleString()}</td><td><b>${r.net.toLocaleString()}</b></td><td>${on.toLocaleString()}</td><td style="text-align:center"><button type="button" class="bo act-sm" onclick="startEdit(${i},5)">แก้</button> <button type="button" class="br act-sm" onclick="delRec(${i},5)">ลบ</button></td></tr>`;
+    }
+  });
+  let thDate=`${+d.slice(8,10)} ${MF[+d.slice(5,7)-1]} ${+d.slice(0,4)+543}`;
+  $('dailyDetail').innerHTML=`<div class="detail-box"><b>📋 รายชื่อผู้ขายวันที่ ${thDate}</b>
+  <table><tr><th>คนงาน</th><th>กก.</th><th>สะสม</th><th>รับสุทธิ</th><th>เหลือสวน</th><th>จัดการ</th></tr>${rows}
+  <tr style="background:#e8f5e9;font-weight:bold"><td style="text-align:center">รวม</td><td>${totW.toLocaleString()}</td><td>-</td><td>${totNet.toLocaleString()}</td><td>${totOwn.toLocaleString()}</td><td></td></tr></table></div>`;
 }
-function goToSlipDate(dateStr){
-  tab(6);
-  if($('prDateSel')){
-    $('prDateSel').value=dateStr;
-    renderSlipList();
+function fillPrintDates(){
+  let H=getH(),ds=[...new Set(H.map(r=>r.d))].sort((a,b)=>b.localeCompare(a));
+  if(!ds.length){
+    $('prDateSel').innerHTML=`<option value="">ไม่มีข้อมูลการขาย</option>`;
+    $('slipChkList').innerHTML="";$('slipPreview').innerHTML="";return;
   }
-}
-function initSlipPage(){
-  let dates=[...new Set(getH().map(x=>x.d))].sort((a,b)=>b.localeCompare(a));
-  $('prDateSel').innerHTML=dates.length?dates.map(d=>`<option value="${d}">${fmtThaiDate(d,false)}</option>`).join(''):`<option value="">ยังไม่มีข้อมูลการขาย</option>`;
+  let cur=$('prDateSel').value;
+  $('prDateSel').innerHTML=ds.map(d=>`<option value="${d}">${+d.slice(8,10)} ${MF[+d.slice(5,7)-1]} ${+d.slice(0,4)+543}</option>`).join('');
+  if(cur&&ds.includes(cur))$('prDateSel').value=cur;
   renderSlipList();
 }
 function renderSlipList(){
-  let W=getW(),H=getH(),d=$('prDateSel').value;curSlipItems=[];
-  if(!d){$('slipChkList').innerHTML="";$('slipPreview').innerHTML="";return;}
-  H.forEach((x,idx)=>{
-    if(x.d===d){
-      let w=W.find(w=>w.id===x.wid),yr=d.slice(0,4);
-      let cumSav=H.filter((h,hi)=>h.wid===x.wid&&h.d.startsWith(yr)&&(h.d<d||(h.d===d&&hi<=idx))).reduce((a,b)=>a+b.s,0);
-      curSlipItems.push({...x,idx,name:w?w.n:(stripNum(x.wn)||`คนงาน ${x.wid}`),cumSav});
-    }
-  });
-  $('slipChkList').innerHTML=`<label class="chk-row" style="background:#e8f5e9;border-color:#2e7d32"><input type="checkbox" id="schkSum" checked onchange="renderSlipPreview()"><span><b>📊 สรุปยอดขาย</b></span></label>`+curSlipItems.map((it,i)=>`<label class="chk-row"><input type="checkbox" id="schk${i}" checked onchange="renderSlipPreview()"><span><b>${it.name}</b> — ${it.w.toLocaleString()} กก. (${fmt2(it.p)} บ.)</span></label>`).join('');
+  let H=getH(),d=$('prDateSel').value;
+  curSlipItems=H.map((r,idx)=>({...r,hIdx:idx})).filter(r=>r.d===d);
+  if(!curSlipItems.length){$('slipChkList').innerHTML="";$('slipPreview').innerHTML="";return;}
+  let html=`<label class="chk-row" style="background:#e8f5e9;border-color:#2e7d32"><input type="checkbox" id="chkSumPage" checked onchange="renderSlipPreview()"><span>📊 <b>ใบสรุปยอดประจำวัน (แผ่นที่ 1)</b></span></label>`;
+  html+=curSlipItems.map((r,i)=>`<label class="chk-row"><input type="checkbox" class="slip-chk" value="${i}" checked onchange="renderSlipPreview()"><span><b>${stripNum(r.wn)}</b> — ${r.w.toLocaleString()} กก. (รับสุทธิ ${r.net.toLocaleString()} บ.)</span></label>`).join('');
+  $('slipChkList').innerHTML=html;
   renderSlipPreview();
 }
-function toggleAllSlips(f){if($('schkSum'))$('schkSum').checked=f;curSlipItems.forEach((_,i)=>{if($('schk'+i))$('schk'+i).checked=f;});renderSlipPreview();}
+function toggleAllSlips(v){
+  if($('chkSumPage'))$('chkSumPage').checked=v;
+  document.querySelectorAll('.slip-chk').forEach(c=>c.checked=v);
+  renderSlipPreview();
+}
+function updateSlipNote(hIdx,val){
+  let H=getH(),cp=getCurPlot();
+  if(H[hIdx]){
+    H[hIdx].nt=val;
+    if(H[hIdx].rid){
+      let ed=JSON.parse(ls.getItem('rb2EditRids')||'[]');
+      if(!ed.includes(H[hIdx].rid)){ed.push(H[hIdx].rid);ls.setItem('rb2EditRids',JSON.stringify(ed));}
+    }
+    addActLog(`📝 [${cp.name}] แก้ไขหมายเหตุในสลิปของ ${stripNum(H[hIdx].wn)} (วันที่ ${H[hIdx].d})`);
+    saveAllData();
+  }
+}
 function renderSlipPreview(){
-  let html="",actCnt=getActivePlots().length,plotHtml=actCnt>1?`<div class="slip-plot">🌳 ${getCurPlot().name}</div>`:'';
-  if($('schkSum')?.checked&&curSlipItems.length){
-    let d=$('prDateSel').value,wCnt=new Set(curSlipItems.map(x=>x.wid)).size;
-    let totW=curSlipItems.reduce((a,b)=>a+b.w,0);
-    let totT=curSlipItems.reduce((a,b)=>a+b.t,0);
-    let totS=curSlipItems.reduce((a,b)=>a+b.s,0);
-    let totD=curSlipItems.reduce((a,b)=>a+(+b.dedAmt||0),0);
-    let totP=curSlipItems.reduce((a,b)=>a+b.p,0);
-    let totRem=totT-totS-totP;
+  let W=getW(),H=getH(),cp=getCurPlot(),d=$('prDateSel').value;
+  if(!d||!curSlipItems.length){$('slipPreview').innerHTML="";return;}
+  let thDate=`${+d.slice(8,10)} ${MF[+d.slice(5,7)-1]} ${+d.slice(0,4)+543}`;
+  let incSum=$('chkSumPage')?.checked;
+  let sel=[...document.querySelectorAll('.slip-chk:checked')].map(c=>curSlipItems[+c.value]);
+  let pagesHtml="";
 
-    const FIRST_MAX=12, NEXT_MAX=18;
-    let chunks=[];
-    if(curSlipItems.length<=FIRST_MAX){
-      chunks.push(curSlipItems);
-    }else{
-      chunks.push(curSlipItems.slice(0,FIRST_MAX));
-      for(let i=FIRST_MAX;i<curSlipItems.length;i+=NEXT_MAX){
-        chunks.push(curSlipItems.slice(i,i+NEXT_MAX));
-      }
-    }
-
-    let tblHdr=`<tr><th>ชื่อ</th><th>นน.</th><th>ยอดขาย</th><th>สะสม</th><th>หักอื่นๆ</th><th>รับสุทธิ</th><th>คงเหลือ</th></tr>`;
-    let totalRow=`<tr style="background:#fffde7;font-weight:bold"><td style="text-align:left">รวม</td><td>${totW.toLocaleString()}</td><td>${totT.toLocaleString()}</td><td>${totS.toLocaleString()}</td><td style="color:#c62828">${totD?totD.toLocaleString():'-'}</td><td>${totP.toLocaleString()}</td><td>${totRem.toLocaleString()}</td></tr>`;
-    let summaryBoxes=`<div class="sum-grid"><div class="sum-box"><span>จำนวนคนงาน</span><b>${wCnt} คน</b></div><div class="sum-box"><span>น้ำหนักรวม</span><b>${totW.toLocaleString()} กก.</b></div><div class="sum-box"><span>ยอดขายก่อนหัก</span><b>${totT.toLocaleString()} บ.</b></div><div class="sum-box"><span>ยอดจ่ายคนงานรวม</span><b>${totP.toLocaleString()} บ.</b></div><div class="sum-box hi" style="grid-column:span 2"><span>คงเหลือหลังจ่ายคนงาน</span><b>${totRem.toLocaleString()} บ.</b></div></div>`;
-
-    chunks.forEach((chunk,pIdx)=>{
-      let isFirst=pIdx===0, isLast=pIdx===chunks.length-1;
-      let pageTag=chunks.length>1?` (หน้า ${pIdx+1}/${chunks.length})`:'';
-      let rowsHtml=chunk.map(c=>{
-        let ded=+c.dedAmt||0;
-        return`<tr><td style="text-align:left"><b>${c.name}</b></td><td>${c.w.toLocaleString()}</td><td>${c.t.toLocaleString()}</td><td>${c.s.toLocaleString()}</td><td style="color:#c62828">${ded?ded.toLocaleString():'-'}</td><td><b>${c.p.toLocaleString()}</b></td><td>${(c.t-c.s-c.p).toLocaleString()}</td></tr>`;
-      }).join('');
-      html+=`<div class="slip-page"><div class="slip-portrait"><div class="slip-card"><div class="slip-hdr">สรุปยอดขายขี้ยางประจำวัน${pageTag}</div><div class="slip-body">${plotHtml}<div class="slip-sub">วันที่ ${fmtThaiDate(d,false)}</div>${isFirst?summaryBoxes:''}<table class="sum-tbl">${tblHdr}${rowsHtml}${isLast?totalRow:''}</table></div></div></div></div>`;
-    });
+  if(incSum){
+    let totW=0,totGross=0,totInc=0,totSav=0,totDed=0,totMidW=0,totMidO=0,totNet=0,totOwn=0;
+    let sumRows=curSlipItems.map((r,idx)=>{
+      let mw=+r.midW||0,mo=+r.midO||0,on=r.ownNet!==undefined?+r.ownNet:((+r.tot||0)-(+r.inc||0)-mo);
+      totW+=r.w;totGross+=r.tot;totInc+=r.inc;totSav+=r.s;totDed+=(+r.ded||0);totMidW+=mw;totMidO+=mo;totNet+=r.net;totOwn+=on;
+      let dedTag=(+r.ded||0)>0?` <span style="color:#c62828">(-${(+r.ded).toLocaleString()})</span>`:"";
+      let midTag=mw>0?` <span style="color:#6a1b9a">(-คนกลาง ${mw.toLocaleString()})</span>`:"";
+      return`<tr><td style="text-align:center">${idx+1}</td><td style="text-align:left">${stripNum(r.wn)}${dedTag}${midTag}</td><td>${r.w.toLocaleString()}</td><td>${r.s.toLocaleString()}</td><td><b>${r.net.toLocaleString()}</b></td><td>${on.toLocaleString()}</td></tr>`;
+    }).join('');
+    pagesHtml+=`<div class="slip-page"><div class="slip-portrait"><div class="slip-card"><div class="slip-hdr">สรุปยอดขายขี้ยางประจำวัน</div><div class="slip-body"><div class="slip-plot">แปลง: ${cp.name}</div><div class="slip-sub">วันที่ ${thDate} (ราคายาง ${curSlipItems[0].p} บ./กก.)</div><div class="sum-grid"><div class="sum-box"><span>น้ำหนักยางรวมทั้งหมด</span><b>${totW.toLocaleString()} กก.</b></div><div class="sum-box"><span>ยอดขายรวมทั้งหมด</span><b>${totGross.toLocaleString()} บาท</b></div><div class="sum-box"><span>หักสะสมรวม</span><b>${totSav.toLocaleString()} บาท</b></div><div class="sum-box"><span>หักอื่นๆ รวม</span><b>${totDed.toLocaleString()} บาท</b></div><div class="sum-box pu"><span>คนกลาง (คนงาน / เจ้าของ)</span><b>${totMidW.toLocaleString()} / ${totMidO.toLocaleString()} บ.</b></div><div class="sum-box hi"><span>เจ้าของสวนคงเหลือสุทธิ</span><b>${totOwn.toLocaleString()} บาท</b></div><div class="sum-box hi" style="grid-column:1/-1"><span>จ่ายคนงานรับสุทธิรวม</span><b>${totNet.toLocaleString()} บาท</b></div></div><table class="sum-tbl"><tr><th>ที่</th><th>ชื่อคนงาน</th><th>กก.</th><th>สะสม</th><th>รับสุทธิ</th><th>เหลือสวน</th></tr>${sumRows}<tr style="background:#e8f5e9;font-weight:bold"><td colspan="2" style="text-align:center">รวมทั้งหมด</td><td>${totW.toLocaleString()}</td><td>${totSav.toLocaleString()}</td><td>${totNet.toLocaleString()}</td><td>${totOwn.toLocaleString()}</td></tr></table></div></div></div></div>`;
   }
-  curSlipItems.forEach((c,i)=>{
-    if($('schk'+i)?.checked){
-      let wPct=c.t?Math.round((c.i/c.t)*1000)/10:40;
-      let sPct=c.i?Math.round((c.s/c.i)*1000)/10:0;
-      let yrBE=Number(c.d.slice(0,4))+543;
-      let dedLines="";
-      if(Array.isArray(c.dedList)&&c.dedList.length){
-        dedLines=c.dedList.map(d=>`<div class="slip-line" style="color:#c62828"><span>${d.label}</span><span>-${fmt2(d.amt)}</span></div>`).join('');
-      }else if(+c.dedAmt>0){
-        dedLines=`<div class="slip-line" style="color:#c62828"><span>${c.dedLabel||'หักอื่นๆ'}</span><span>-${fmt2(c.dedAmt)}</span></div>`;
-      }
-      let card=`<div class="slip-card"><div class="slip-hdr">ใบจ่ายเงินขายขี้ยางก้อน</div><div class="slip-body">${plotHtml}<div class="slip-sub">${fmtThaiDate(c.d,false)}</div><div class="slip-name">${c.name}</div><div class="slip-line"><span>น้ำหนัก (กก.)</span><span>${c.w.toLocaleString()}</span></div><div class="slip-line"><span>ราคา (บาท/กก.)</span><span>${fmt2(c.pr)}</span></div><div class="slip-line"><span>ยอดขาย (บาท)</span><span>${fmt2(c.t)}</span></div><div class="slip-line"><span>ส่วนแบ่ง ${wPct}%</span><span>${fmt2(c.i)}</span></div><div class="slip-line"><span>หักสะสม ${sPct}%</span><span>${fmt2(c.s)}</span></div>${dedLines}<div class="slip-line slip-net"><span>จ่ายสุทธิ (บาท)</span><span>${fmt2(c.p)}</span></div><div class="slip-line" style="margin-top:6px"><span>สะสมปี ${yrBE} ถึงครั้งนี้</span><span>${fmt2(c.cumSav)}</span></div><div class="slip-note">${c.nt||'อื่น ๆ / หมายเหตุ'}</div></div></div>`;
-      html+=`<div class="slip-page"><div class="slip-portrait">${card}</div></div>`;
+
+  pagesHtml+=sel.map(r=>{
+    let w=W.find(x=>x.id===r.wid),curS=w?w.s:H.filter(x=>x.wid===r.wid).reduce((sum,x)=>sum+x.s,0);
+    let dedLines="";
+    if(Array.isArray(r.dedItems)&&r.dedItems.length){
+      dedLines=r.dedItems.map(x=>`<div class="slip-line" style="color:#c62828"><span>หัก${x.d}</span><span>-${(+x.a||0).toLocaleString()} บาท</span></div>`).join('');
+    }else if((+r.ded||0)>0){
+      dedLines=`<div class="slip-line" style="color:#c62828"><span>หักอื่นๆ</span><span>-${(+r.ded).toLocaleString()} บาท</span></div>`;
     }
-  });
-  $('slipPreview').innerHTML=html||`<p style="color:#c62828;text-align:center">กรุณาติ๊กเลือกอย่างน้อย 1 รายการเพื่อพิมพ์</p>`;
+    let midLine=(+r.midW||0)>0?`<div class="slip-line" style="color:#6a1b9a"><span>หักคนกลาง (${r.mwRate||0} บ./กก.)</span><span>-${(+r.midW).toLocaleString()} บาท</span></div>`:"";
+    return`<div class="slip-page"><div class="slip-portrait"><div class="slip-card"><div class="slip-hdr">ใบรับเงินค่าขายขี้ยาง</div><div class="slip-body"><div class="slip-plot">แปลง: ${cp.name}</div><div class="slip-sub">วันที่ ${thDate}</div><div class="slip-name">ชื่อ : ${stripNum(r.wn)}</div><div class="slip-line"><span>น้ำหนักยาง</span><span>${r.w.toLocaleString()} กิโลกรัม</span></div><div class="slip-line"><span>ราคายาง</span><span>${r.p} บาท/กิโลกรัม</span></div><div class="slip-line"><span>ยอดเงินรวม</span><span>${r.tot.toLocaleString()} บาท</span></div><div class="slip-line"><span>รายได้คนงาน (${r.wp}%)</span><span>${r.inc.toLocaleString()} บาท</span></div><div class="slip-line"><span>หักสะสม (${r.sp}%)</span><span>${r.s.toLocaleString()} บาท</span></div>${dedLines}${midLine}<div class="slip-line slip-net"><span>ยอดรับสุทธิ</span><span>${r.net.toLocaleString()} บาท</span></div><div class="slip-line"><span>ยอดสะสมคงเหลือ</span><span>${curS.toLocaleString()} บาท</span></div><textarea class="slip-note" placeholder="หมายเหตุ (แตะเพื่อพิมพ์เพิ่มในใบสลิปได้)..." onchange="updateSlipNote(${r.hIdx},this.value)">${r.nt||""}</textarea></div></div></div></div>`;
+  }).join('');
+  $('slipPreview').innerHTML=pagesHtml;
 }
-async function toggleAdminPanel(){
-  if(!$('adminPanel').classList.contains('hide'))return closeAdminPanel();
-  let pwd=prompt("🔐 ใส่รหัสผ่านแอดมิน:");if(pwd===null)return;
-  if(await hashPin(pwd)===ADMIN_HASH){
-    renderPlotSelector();refreshActLogs();renderDeviceList();
-    $('curPinDisplay').innerText="🔒 เข้ารหัสปลอดภัยแล้ว";$('curAdminPinDisplay').innerText="🔒 เข้ารหัสปลอดภัยแล้ว";
-    $('newPinInp').value="";$('newAdminPinInp').value="";
-    $('adminPanel').classList.remove('hide');$('btnAdminToggle').classList.add('hide');
-  }else alert("❌ รหัสผ่านไม่ถูกต้องครับ");
-}
-function closeAdminPanel(){$('adminPanel').classList.add('hide');$('btnAdminToggle').classList.remove('hide');$('bkBox').value="";}
-async function forceUpdateAll(){
-  if(!confirm("⚠️ ยืนยันส่งสัญญาณอัปเดตไปยังทุกเครื่อง?\n(อัปไฟล์ขึ้นโฮสต์แล้ว)"))return;
-  let newVer='v_'+Date.now();APP_VER=newVer;ls.setItem('rb2AppVer',newVer);
-  addActLog(`📢 สั่งอัปเดตทุกเครื่อง (${newVer})`);isReloading=true;await syncCloud(1);
-  let url=new URL(location.href);url.searchParams.set('v',newVer);location.replace(url.toString());
-}
-async function changeAppPin(){
-  let np=normPin($('newPinInp').value);if(!/^\d{4,}$/.test(np))return alert("กรอกเลข 4 หลักขึ้นไป");
-  let nh=await hashPin(np);if(nh===APP_HASH)return alert("รหัสซ้ำกับรหัสเดิมครับ");
-  if(!confirm(`เปลี่ยนรหัสเป็น "${np}"?`))return;
-  APP_HASH=nh;ls.setItem('rb2AppHash',APP_HASH);ls.setItem('rb2AuthHash',APP_HASH);ls.removeItem('rb2CustomPin');ls.removeItem('rb2Auth');
-  $('curPinDisplay').innerText="🔒 เข้ารหัสปลอดภัยแล้ว";$('newPinInp').value="";
-  addActLog(`🔑 เปลี่ยนรหัสผ่านบัญชี`);saveAllData();alert("เปลี่ยนรหัสผ่านแล้ว!");
-}
-async function changeAdminPin(){
-  let nap=normPin($('newAdminPinInp').value);if(!/^\d{4,}$/.test(nap))return alert("กรอกเลข 4 หลักขึ้นไป");
-  let nah=await hashPin(nap);if(nah===ADMIN_HASH)return alert("รหัสซ้ำกับรหัสเดิมครับ");
-  if(!confirm(`เปลี่ยนรหัสแอดมิน "${nap}"?`))return;
-  ADMIN_HASH=nah;ls.setItem('rb2AdmHash',ADMIN_HASH);ls.removeItem('rb2AdminPin');
-  $('curAdminPinDisplay').innerText="🔒 เข้ารหัสปลอดภัยแล้ว";$('newAdminPinInp').value="";
-  addActLog(`🛡️ เปลี่ยนรหัสแอดมิน`);saveAllData();alert("เปลี่ยนรหัสแอดมินแล้ว!");
-}
-function renameCurPlot(){
-  let nm=String($('renamePlotInp').value||"").trim();if(!nm)return alert("กรุณากรอกชื่อแปลงครับ");
-  if(PLOTS.some(p=>p.id!==curPlotId&&p.name.toLowerCase()===nm.toLowerCase()))return alert(`ชื่อแปลง "${nm}" ซ้ำครับ`);
-  let oldNm=getCurPlot().name;getCurPlot().name=nm;markEditPid(curPlotId);
-  addActLog(`🌳 เปลี่ยนชื่อแปลง "${oldNm}" ➔ "${nm}"`);saveAllData();renderPlotSelector();alert(`เปลี่ยนชื่อเป็น "${nm}" เรียบร้อยครับ`);
-}
-function addNewPlot(){
-  let n=PLOTS.length+1,def=`แปลงที่ ${n}`;while(PLOTS.some(p=>p.name.toLowerCase()===def.toLowerCase()))def=`แปลงที่ ${++n}`;
-  let nm=prompt("กรอกชื่อแปลงใหม่:",def);if(nm===null)return;nm=String(nm).trim()||def;
-  if(PLOTS.some(p=>p.name.toLowerCase()===nm.toLowerCase()))return alert(`ชื่อแปลง "${nm}" ซ้ำครับ`);
-  let np={id:'plot_'+Date.now(),name:nm,hidden:false,W:[{id:Date.now()+1,n:"คนงาน 1",s:0}],H:[]};
-  let newPids=JSON.parse(ls.getItem('rb2NewPids')||'[]');newPids.push(np.id);ls.setItem('rb2NewPids',JSON.stringify(newPids));
-  PLOTS.push(np);curPlotId=np.id;addActLog(`➕ เพิ่มแปลงใหม่ "${nm}"`);saveAllData();switchPlot(curPlotId);alert(`เพิ่ม "${nm}" แล้ว`);
-}
-function hideCurPlot(){
-  let act=getActivePlots();if(act.length<=1)return alert("ต้องเหลือแปลงที่ใช้งานอย่างน้อย 1 แปลงครับ");
-  let curP=getCurPlot();if(!confirm(`👁️‍🗨️ ซ่อนแปลง "${curP.name}" ชั่วคราว?\n(ข้อมูลยังอยู่ครบ กู้คืนได้)`))return;
-  curP.hidden=true;markEditPid(curP.id);addActLog(`👁️‍🗨️ ซ่อนแปลง "${curP.name}"`);
-  curPlotId=getActivePlots().at(0).id;saveAllData();switchPlot(curPlotId);alert(`ซ่อน "${curP.name}" เรียบร้อย`);
-}
-function unhidePlot(pid){
-  let p=PLOTS.find(x=>x.id===pid);if(!p)return;
-  p.hidden=false;markEditPid(p.id);addActLog(`👁️ แสดงแปลง "${p.name}"`);saveAllData();renderPlotSelector();alert(`แสดงแปลง "${p.name}" แล้ว`);
-}
-async function deleteCurPlot(){
-  if(PLOTS.length<=1)return alert("ต้องมีอย่างน้อย 1 แปลงครับ");
-  let curP=getCurPlot();if(!confirm(`⚠️ ยืนยันลบแปลง "${curP.name}"?`)||!confirm(`ยืนยันสุดท้าย: ลบถาวร?`))return;
-  addActLog(`🗑️ ลบแปลง "${curP.name}"`);PLOTS=PLOTS.filter(p=>p.id!==curPlotId);curPlotId=getActivePlots().at(0).id;
-  let delPids=JSON.parse(ls.getItem('rb2DelPids')||'[]');if(!delPids.includes(curP.id))delPids.push(curP.id);
-  ls.setItem('rb2DelPids',JSON.stringify(delPids));ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));ls.setItem('rb2CurPlotId',curPlotId);
-  ls.setItem('rb2Dirty','1');await syncCloud(1);switchPlot(curPlotId);alert("ลบแปลงเรียบร้อยแล้ว");
+function saveSlipPdf(){
+  if(!$('slipPreview').innerHTML)return alert("กรุณาติ๊กเลือกสลิปที่ต้องการพิมพ์อย่างน้อย 1 รายการครับ");
+  window.print();
 }
 
-async function clearPlotWorkers(){
-  let c=getCurPlot();
-  if(!confirm(`⚠️ ยืนยันล้างรายชื่อคนงานทั้งหมดใน "${c.name}"?`))return;
-  c.W=[{id:Date.now(),n:"คนงาน 1",s:0}];
-  addActLog(`🧹 [${c.name}] ล้างรายชื่อคนงาน`);
-  ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));
-  ls.removeItem('rb2Dirty');
-  await pushDirectToCloud();
-  init();renderWList();
-  alert("ล้างชื่อคนงานเรียบร้อยแล้ว");
-}
-
-async function clearPlotHistory(){
-  let c=getCurPlot();
-  if(!confirm(`⚠️ ยืนยันล้างประวัติการขายทั้งหมดใน "${c.name}"?\n(ยอดสะสมของคนงานจะยังอยู่ครบ)`))return;
-  c.H=[];
-  addActLog(`🧹 [${c.name}] ล้างประวัติการขาย`);
-  ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));
-  ls.removeItem('rb2Dirty');
-  await pushDirectToCloud();
-  init();
-  alert("ล้างประวัติขายเรียบร้อยแล้ว");
-}
-
-async function factoryResetPlot(){
-  let c=getCurPlot();
-  if(!confirm(`🚨 ยืนยัน Factory Reset แปลง "${c.name}"?\n(รายชื่อคนงาน ยอดสะสม และประวัติขายของแปลงนี้จะถูกลบทั้งหมด)`)||!confirm(`ยืนยันครั้งสุดท้าย: ลบข้อมูลทั้งหมดของ "${c.name}"?`))return;
-  c.W=[{id:Date.now(),n:"คนงาน 1",s:0}];
-  c.H=[];
-  addActLog(`🚨 [${c.name}] Factory Reset แปลง`);
-  ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));
-  ls.removeItem('rb2Dirty');
-  await pushDirectToCloud();
-  init();renderWList();
-  alert("รีเซ็ตแปลงเรียบร้อยแล้ว");
-}
-
-async function pushDirectToCloud(){
-  lastSaveTime=Date.now();
-  let curP=getCurPlot();
-  try{
-    let res=await fetch(FB_URL,{
-      method:'PUT',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        appVer:pendingVer||APP_VER,appTheme:APP_THEME,
-        appHash:APP_HASH,
-        adminHash:ADMIN_HASH,
-        actLogs:ACT_LOGS,
-        devices:DEVICES,
-        plots:PLOTS,
-        W:curP.W,
-        H:curP.H
-      })
-    });
-    if(res.ok){
-      let tm=new Date().toLocaleTimeString('th-TH');
-      $('syncStatus').innerText=`🟢 ล้างข้อมูลและอัปเดตออนไลน์แล้ว (${tm})`;
+(async function bootAuth(){
+  updatePinLockUI();
+  let savedAuth=ls.getItem('rb2AuthHash');
+  if(!savedAuth){
+    let leg=ls.getItem('rb2Auth');
+    if(leg){
+      savedAuth=await hashPin(leg);
+      ls.setItem('rb2AuthHash',savedAuth);
+      ls.removeItem('rb2Auth');
     }
-  }catch(e){
-    ls.setItem('rb2Dirty','1');
   }
-}
-
-function doBackup(){
-  let c=getCurPlot();
-  let s=JSON.stringify({
-    siteTag:'WEB_2',
-    siteName:'บัญชีขายขี้ยาง (เว็บ 2)',
-    appVer:APP_VER,appTheme:APP_THEME,appHash:APP_HASH,adminHash:ADMIN_HASH,
-    actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:c.W,H:c.H
-  });
-  $('bkBox').value=s;
-  navigator.clipboard.writeText(s);
-  alert("✅ คัดลอกข้อมูลสำรองของ [เว็บ 2] เรียบร้อยแล้ว!");
-}
-
-async function doRestore(){
-  try{
-    let d=JSON.parse($('bkBox').value);
-    if(d.siteTag!=='WEB_2'){
-      let fromName=d.siteName||'เว็บ 1 (ต้นฉบับ)';
-      return alert(`⛔ กู้คืนไม่ได้!\nรหัสสำรองนี้เป็นของ "${fromName}"\nกรุณาใช้รหัสสำรองของ [เว็บ 2] เท่านั้นครับ`);
-    }
-    if(!confirm("⚠️ ยืนยันเขียนทับข้อมูลทั้งหมดของ [เว็บ 2] ด้วยข้อมูลสำรองนี้?"))return;
-    if(d.appVer){APP_VER=d.appVer;ls.setItem('rb2AppVer',APP_VER);}
-    if(d.appTheme){applyTheme(d.appTheme);ls.setItem('rb2Theme',APP_THEME);}
-    if(d.appHash||d.appPin){APP_HASH=d.appHash?String(d.appHash).toLowerCase():await hashPin(d.appPin);ls.setItem('rb2AppHash',APP_HASH);ls.setItem('rb2AuthHash',APP_HASH);ls.removeItem('rb2CustomPin');ls.removeItem('rb2Auth');}
-    if(d.adminHash||d.adminPin){ADMIN_HASH=d.adminHash?String(d.adminHash).toLowerCase():await hashPin(d.adminPin);ls.setItem('rb2AdmHash',ADMIN_HASH);ls.removeItem('rb2AdminPin');}
-    if(d.devices&&typeof d.devices==='object'){DEVICES=d.devices;ls.setItem('rb2Devices',JSON.stringify(DEVICES));}
-    if(Array.isArray(d.actLogs)){ACT_LOGS=d.actLogs;ls.setItem('rb2ActLogs',JSON.stringify(ACT_LOGS));}
-    if(Array.isArray(d.plots)&&d.plots.length){PLOTS=normPlots(d.plots);curPlotId=getActivePlots().at(0).id;}
-    else if(d.W&&d.H){PLOTS=normPlots([{id:'plot_1',name:'แปลงที่ 1',hidden:false,W:d.W,H:d.H.map(x=>({...x,wid:x.wid||(d.W[x.wi]?d.W[x.wi].id:1)}))}]);curPlotId='plot_1';}
-    else throw 0;
-    ['rb2Dirty','rb2DelRids','rb2EditRids','rb2NewPids','rb2DelPids','rb2EditPids','rb2DelDevs'].forEach(k=>ls.removeItem(k));
-    ls.setItem('rb2PlotsV1',JSON.stringify(PLOTS));ls.setItem('rb2CurPlotId',curPlotId);addActLog(`📥 กู้คืนข้อมูลทั้งระบบ (เว็บ 2)`);
-    let curP=getCurPlot();
-    await fetch(FB_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({appVer:APP_VER,appTheme:APP_THEME,appHash:APP_HASH,adminHash:ADMIN_HASH,actLogs:ACT_LOGS,devices:DEVICES,plots:PLOTS,W:curP.W,H:curP.H})});
-    init();renderWList();fillPersonDropdown();closeAdminPanel();alert("✅ กู้คืนข้อมูล [เว็บ 2] สำเร็จ!");tab(1);
-  }catch(e){alert("❌ รหัสข้อมูลสำรองไม่ถูกต้อง");}
-}
-
-
-if(ls.getItem('rb2AuthHash')===APP_HASH){
-  ensureDeviceName();$('loginBox').classList.add('hide');$('appMain').classList.remove('hide');
-  init();syncCloud(0);pingDeviceOnline();
-}else{updatePinLockUI();}
+  if(savedAuth&&savedAuth===APP_HASH){
+    ensureDeviceName();
+    $('loginBox').classList.add('hide');
+    $('appMain').classList.remove('hide');
+    init();
+    await syncCloud(0);
+    pingDeviceOnline();
+    if(ls.getItem('rb2Dirty')==='1')syncCloud(1);
+  }else{
+    setTimeout(()=>$('pinInp')?.focus(),100);
+  }
+})();
 </script>
 </body>
 </html>
